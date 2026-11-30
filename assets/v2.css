@@ -68,6 +68,8 @@ html:not(.menu-open) header.on-hero .flight{opacity:0}
 .menu-open{overflow:hidden}
 .menu-open header .wrap{background:var(--bg);border-color:var(--line-2)}
 
+/* 8 пунктов меню не помещаются уже на ~1180px — раньше переключаемся на бургер */
+@media (max-width:1180px){nav.main{display:none}.burger{display:block}}
 @media (max-width:860px){
   header .wrap{height:60px;padding:0 8px 0 18px;flex-wrap:nowrap}
   header .logo{height:38px}
