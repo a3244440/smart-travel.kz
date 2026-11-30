@@ -1,0 +1,83 @@
+  <section class="wrap cb" id="builder" aria-labelledby="cbTitle">
+    <div class="cb-head" data-rv>
+      <span class="kicker">Онлайн-конструктор</span>
+      <h2 class="sec-title" id="cbTitle">Впишите имя — сертификат подпишется сам</h2>
+      <p>Заполните поля справа: имя появится на сертификате каллиграфией. Готовый сертификат можно скачать в PDF и распечатать на A4.</p>
+    </div>
+    <div class="cb-grid">
+      <div class="cb-stage" data-rv>
+        <div class="cb-fit" id="cbFit">
+          <div class="cx" id="cert" role="img" aria-label="Предпросмотр сертификата на Умру">
+            <div class="cx-frame"></div>
+            <div class="cx-ticket">
+              <div class="cx-left">
+                <div class="cx-photo"></div>
+                <div class="cx-strip"><span id="cStrip">VIP <b>·</b> BOARDING PASS <b>·</b> UMRAH</span></div>
+                <div class="cx-head">
+                  <div class="cx-kick">ВЫ ОТПРАВЛЯЕТЕСЬ НА · YOU ARE GOING FOR</div>
+                  <div class="cx-title">СЕРТИФИКАТ</div>
+                  <div class="cx-sub">на Умру <span class="cx-badge" id="cBadge">VIP</span></div>
+                </div>
+                <div class="cx-give">
+                  <div class="cx-kick">ВРУЧАЕТСЯ</div>
+                  <div class="cx-line"><span class="cx-hand" id="cName"></span><i class="cx-nib" aria-hidden="true"></i></div>
+                  <div class="cx-line sm"><span class="cx-hand" id="cFrom"></span><i class="cx-nib" aria-hidden="true"></i></div>
+                  <div class="cx-ar" lang="ar" dir="rtl">لَبَّيْكَ اللَّهُمَّ عُمْرَةً</div>
+                </div>
+              </div>
+              <div class="cx-right">
+                <i class="cx-notch t"></i><i class="cx-notch b"></i>
+                <div class="cx-logo"><img src="/assets/cert/logo.png" alt="smart-travel.kz"></div>
+                <div class="cx-lab">ПАССАЖИРЫ</div>
+                <div class="cx-f pas" id="cPas"></div>
+                <div class="cx-row">
+                  <div><div class="cx-lab">НАПРАВЛЕНИЕ</div><div class="cx-f" id="cDir">Медина и Мекка</div></div>
+                  <div><div class="cx-lab">КЛАСС</div><div class="cx-f" id="cClass">VIP</div></div>
+                </div>
+                <div class="cx-row">
+                  <div><div class="cx-lab">ФОРМАТ</div><div class="cx-f" id="cFmt">Umra Signature</div></div>
+                  <div><div class="cx-lab">ДАТА ВЫДАЧИ</div><div class="cx-f" id="cDate"></div></div>
+                </div>
+                <div class="cx-wish"><div class="cx-lab">ПОЖЕЛАНИЕ</div><div class="cx-f" id="cWish"></div></div>
+                <div class="cx-bar"><svg id="cBar" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  <div class="cx-go">СОБИРАЙТЕ ЧЕМОДАНЫ!</div>
+                  <div class="cx-ct">SMART-TRAVEL.KZ · +7 771 666 6669</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="cb-form" id="cbForm" data-rv autocomplete="off" onsubmit="return false">
+        <label class="cb-field"><span>Кому вручается</span>
+          <input id="fName" maxlength="40" placeholder="Имя и фамилия" enterkeyhint="next"></label>
+        <label class="cb-field"><span>От кого <em>необязательно</em></span>
+          <input id="fFrom" maxlength="40" placeholder="Например: от детей и внуков" enterkeyhint="next"></label>
+        <label class="cb-field"><span>Пассажиры</span>
+          <input id="fPas" maxlength="70" placeholder="Кто поедет — например, Айгуль и Нурлан" enterkeyhint="next"></label>
+        <div class="cb-two">
+          <label class="cb-field"><span>Формат</span>
+            <select id="fFmt">
+              <option value="sig">Umra Signature · VIP</option>
+              <option value="fam">Umra Family</option>
+              <option value="youth">Umra Youth</option>
+            </select></label>
+          <label class="cb-field"><span>Дата выдачи</span><input id="fDate" type="date"></label>
+        </div>
+        <label class="cb-field"><span>Направление</span>
+          <select id="fDir"><option>Медина и Мекка</option><option>Мекка и Медина</option><option>Мекка</option></select></label>
+        <div class="cb-field"><span>Пожелание</span>
+          <div class="cb-chips" role="group" aria-label="Готовые пожелания">
+            <button type="button" data-w="0" class="on">Благословение</button>
+            <button type="button" data-w="1">Родителям</button>
+            <button type="button" data-w="2">Близким</button>
+          </div>
+          <textarea id="fWish" rows="3" maxlength="170" aria-label="Текст пожелания"></textarea></div>
+        <div class="cb-actions">
+          <button type="button" class="btn" id="cbPdf"><span>Скачать PDF</span></button>
+          <a class="btn ghost" id="cbWa" href="https://wa.me/77716666669" target="_blank" rel="noopener">Оформить поездку в WhatsApp</a>
+        </div>
+        <p class="cb-note">Сертификат собирается прямо в браузере — имена никуда не отправляются. Поездку по сертификату оформляет менеджер: <a href="https://wa.me/77716666669" target="_blank" rel="noopener">+7 771 666 6669</a>.</p>
+      </form>
+    </div>
+  </section>

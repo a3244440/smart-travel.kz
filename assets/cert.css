@@ -1,0 +1,147 @@
+/* Страница «Сертификат на Умру»: живой конструктор + анимации. Сам сертификат свёрстан в мм (A4 альбомный),
+   на экране масштабируется через --k, для PDF снимается в масштабе 1. */
+
+/* ---------- первый экран ---------- */
+.cs-hero{position:relative;isolation:isolate}
+.cs-hero::before{content:"";position:absolute;z-index:-1;inset:-40px -10vw auto auto;width:min(560px,70vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(217,178,106,.28),transparent 62%);filter:blur(10px);animation:csGlow 9s ease-in-out infinite alternate;pointer-events:none}
+.cs-hero .cs-moon{position:absolute;z-index:-1;right:clamp(8px,6vw,90px);top:clamp(20px,5vw,70px);width:clamp(54px,8vw,104px);color:var(--brass);opacity:.55;
+  animation:csFloat 7s ease-in-out infinite}
+.cs-hero h1,.cs-hero .lead,.cs-hero .kicker,.cs-hero .row{animation:csUp 1s var(--ease-out,cubic-bezier(.16,1,.3,1)) both}
+.cs-hero .kicker{animation-delay:.05s}.cs-hero h1{animation-delay:.12s}.cs-hero .lead{animation-delay:.22s}.cs-hero .row{animation-delay:.32s}
+@keyframes csUp{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes csGlow{to{transform:translate(-40px,30px) scale(1.12)}}
+@keyframes csFloat{50%{transform:translateY(-12px) rotate(-6deg)}}
+
+/* ---------- конструктор ---------- */
+.cb{padding-top:clamp(28px,4vw,56px)}
+.cb-head{text-align:center;max-width:760px;margin:0 auto clamp(20px,2.6vw,32px)}
+.cb-head .sec-title{font-size:clamp(26px,3.1vw,40px);line-height:1.1;margin:10px 0 0}
+.cb-head p{color:var(--ink-2);line-height:1.6;margin:10px auto 0}
+.cb-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:clamp(18px,2.6vw,36px);align-items:start}
+.cb-stage{position:sticky;top:96px;perspective:1400px}
+.cb-fit{position:relative;width:100%;aspect-ratio:297/210;border-radius:14px;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1);
+  box-shadow:0 30px 70px -30px rgba(14,22,54,.45),0 8px 22px -12px rgba(14,22,54,.25)}
+.cb-fit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%) var(--sx,-120%) 0/250% 100% no-repeat;transition:background-position .8s ease}
+.cb-fit .cx{position:absolute;left:0;top:0;transform:scale(var(--k,.5));transform-origin:0 0}
+
+.cb-form{background:var(--bg-2);border:1px solid var(--line-2,rgba(16,26,58,.08));border-radius:var(--r-md,18px);padding:clamp(18px,2.2vw,28px);
+  display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 40px -30px rgba(14,22,54,.35)}
+.cb-field{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brass)}
+.cb-field em{font-style:normal;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-2);margin-left:6px}
+.cb-field input,.cb-field select,.cb-field textarea{font:500 16px/1.45 var(--sans,"Manrope",system-ui,sans-serif);letter-spacing:0;text-transform:none;color:var(--ink);
+  background:var(--field);border:1px solid var(--line,rgba(16,26,58,.14));border-radius:12px;padding:12px 14px;width:100%;box-sizing:border-box;
+  transition:border-color .25s,box-shadow .25s}
+.cb-field textarea{resize:vertical;min-height:84px}
+.cb-field input:focus,.cb-field select:focus,.cb-field textarea:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 4px var(--brass-soft)}
+.cb-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cb-chips{display:flex;flex-wrap:wrap;gap:8px;text-transform:none;letter-spacing:0}
+.cb-chips button{font:600 13px/1 var(--sans,"Manrope",sans-serif);padding:9px 13px;border-radius:999px;border:1px solid var(--line,rgba(16,26,58,.14));
+  background:transparent;color:var(--ink-2);cursor:pointer;transition:all .25s}
+.cb-chips button:hover{border-color:var(--brass);color:var(--ink)}
+.cb-chips button.on{background:var(--brass);border-color:var(--brass);color:#fff}
+.cb-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.cb-actions .btn{flex:1 1 180px;justify-content:center;text-align:center}
+#cbPdf{position:relative;overflow:hidden}
+#cbPdf.busy{pointer-events:none;opacity:.85}
+#cbPdf.busy::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:40%;background:rgba(255,255,255,.8);animation:cbBusy 1s linear infinite}
+@keyframes cbBusy{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.cb-note{margin:0;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.cb-note a{color:var(--brass)}
+
+/* ---------- сам сертификат (мм) ---------- */
+.cx{width:297mm;height:210mm;background:#FAF6EE;overflow:hidden;color:#101A3A;
+  --g:#C9A45E;--g2:#B8893A;--nv:#0E1636;--cr:#FBF7EF;--fd:#F2EAD9;--ink:#101A3A;font-family:"Manrope",sans-serif}
+.cx *{box-sizing:border-box}
+.cx-frame{position:absolute;inset:7.5mm;border:.35mm solid #E3D6BC}
+.cx-frame::after{content:"";position:absolute;inset:2.4mm;border:.25mm solid #E9DFCB}
+.cx-ticket{position:absolute;left:15.6mm;top:29.6mm;width:265.8mm;height:150.6mm;border-radius:6mm;overflow:hidden;
+  display:grid;grid-template-columns:165.6mm 1fr;box-shadow:0 0 0 .3mm #DCCBA7}
+.cx-left{position:relative;background:var(--nv);color:#fff;overflow:hidden}
+.cx-photo{position:absolute;left:19mm;right:0;top:0;bottom:0;background:url(/assets/tours/umrah-vip.jpg) 82% 45%/cover}
+.cx-photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(14,22,54,.94) 0%,rgba(14,22,54,.72) 32%,rgba(14,22,54,.12) 50%,rgba(14,22,54,.2) 60%,rgba(14,22,54,.9) 72%,rgba(14,22,54,1) 100%)}
+.cx-strip{position:absolute;left:0;top:0;bottom:0;width:19mm;background:#101B40;display:flex;align-items:center;justify-content:center}
+.cx-strip span{transform:rotate(-90deg);white-space:nowrap;font:700 3.4mm/1 "Manrope",sans-serif;letter-spacing:.42em;color:#F4EEDF}
+.cx-strip b{color:var(--g)}
+.cx-head{position:absolute;left:19mm;right:0;top:9mm;text-align:center}
+.cx-kick{font:700 2.75mm/1 "Manrope",sans-serif;letter-spacing:.32em;color:var(--g)}
+.cx-title{font:400 15.6mm/1 "Forum",serif;letter-spacing:.06em;color:#F6F0E2;margin-top:3.6mm}
+.cx-sub{margin-top:3.6mm;font:400 6.2mm/1 "Forum",serif;color:var(--g);display:flex;align-items:center;justify-content:center;gap:3.4mm}
+.cx-badge{font:600 3mm/1 "Manrope",sans-serif;letter-spacing:.2em;border:.3mm solid var(--g);border-radius:1.4mm;padding:1.5mm 2.6mm;display:inline-block}
+.cx-badge.flip{animation:cxFlip .6s ease}
+@keyframes cxFlip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.cx-give{position:absolute;left:19mm;right:0;bottom:9.5mm;text-align:center}
+.cx-line{position:relative;width:118mm;height:13mm;margin:1.2mm auto 0;border-bottom:.35mm dashed rgba(201,164,94,.75);
+  display:flex;align-items:flex-end;justify-content:center}
+.cx-line.sm{height:9.5mm;margin-top:1.4mm}
+.cx-hand{display:block;white-space:nowrap;font:400 12.5mm/1 "Great Vibes",cursive;color:#EBD39B;padding:0 2mm .4mm;
+  text-shadow:0 0 2.4mm rgba(235,211,155,.28)}
+.cx-line.sm .cx-hand{font-size:8.2mm}
+/* казахские буквы (ә, ғ, қ, ң, ө, ұ, ү, һ, і) есть не во всех каллиграфических шрифтах — для них Bad Script */
+.cx-hand.kz{font-family:"Bad Script",cursive;font-size:9.6mm;padding-bottom:1.2mm}
+.cx-line.sm .cx-hand.kz{font-size:6.4mm}
+.cx-hand.ph{opacity:.42}
+@property --wp{syntax:"<percentage>";inherits:false;initial-value:110%}
+.cx-hand.write{--wp:-10%;-webkit-mask-image:linear-gradient(90deg,#000 var(--wp),transparent calc(var(--wp) + 9%));mask-image:linear-gradient(90deg,#000 var(--wp),transparent calc(var(--wp) + 9%));
+  animation:cxWrite var(--wd,1.6s) cubic-bezier(.45,.05,.4,1) both}
+@keyframes cxWrite{from{--wp:-10%}to{--wp:110%}}
+.cx-nib{position:absolute;bottom:2.2mm;left:0;width:2mm;height:2mm;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,#fff 0,#F3DDA6 35%,rgba(243,221,166,0) 70%);box-shadow:0 0 3mm 1mm rgba(243,221,166,.55)}
+.cx-ar{margin-top:3.4mm;font:400 7.6mm/1.2 "Amiri",serif;color:var(--g);direction:rtl}
+.cx-right{position:relative;background:var(--cr);padding:11mm 9.5mm 7mm;display:flex;flex-direction:column}
+.cx-right::before{content:"";position:absolute;left:0;top:4mm;bottom:4mm;border-left:.45mm dashed #D8C8A6}
+.cx-notch{position:absolute;width:7mm;height:7mm;border-radius:50%;background:#FAF6EE;box-shadow:inset 0 0 0 .3mm #DCCBA7;left:-3.5mm}
+.cx-notch.t{top:-3.5mm}.cx-notch.b{bottom:-3.5mm}
+.cx-logo{height:17mm;margin:0 auto 7mm;text-align:center}
+.cx-logo img{height:100%;width:auto;display:inline-block}
+.cx-lab{font:700 2.45mm/1 "Manrope",sans-serif;letter-spacing:.24em;color:var(--g2);margin:0 0 1.6mm}
+.cx-f{background:var(--fd);border-radius:1.4mm;padding:3mm;font:700 3.5mm/1.35 "Manrope",sans-serif;color:var(--ink);min-height:9.2mm;
+  overflow-wrap:anywhere;transition:background-color .5s}
+.cx-f.pas{min-height:15mm}
+.cx-f.flash{animation:cxFlash .7s ease}
+@keyframes cxFlash{0%{background-color:#F7DFA6}100%{background-color:var(--fd)}}
+.cx-row{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:3.6mm}
+.cx-wish{margin-top:3.6mm}
+.cx-wish .cx-f{font-weight:500;font-size:3.05mm;line-height:1.5}
+.cx-bar{margin-top:auto;text-align:center}
+.cx-bar svg{width:100%;height:10mm;display:block}
+.cx-go{font:800 2.6mm/1 "Manrope",sans-serif;letter-spacing:.24em;color:var(--ink);margin-top:2.6mm}
+.cx-ct{font:700 2.45mm/1 "Manrope",sans-serif;letter-spacing:.24em;color:var(--g2);margin-top:2.6mm}
+/* снимок для PDF: без анимаций, теней и масок */
+.cx.still *{animation:none!important;transition:none!important}
+.cx.still .cx-hand{-webkit-mask-image:none!important;mask-image:none!important;text-shadow:none}
+.cx.still .cx-hand.ph{visibility:hidden}
+.cx.still .cx-nib{display:none}
+
+/* ---------- остальные блоки страницы ---------- */
+body[data-page="lp-umra-sertifikat"] .facts > div{transition:transform .4s var(--ease-out,ease),border-color .3s}
+body[data-page="lp-umra-sertifikat"] .facts > div:hover{transform:translateY(-4px)}
+body[data-page="lp-umra-sertifikat"] .lp-steps li{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+body[data-page="lp-umra-sertifikat"] .lp-steps li::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--brass),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1) .25s}
+body[data-page="lp-umra-sertifikat"] .lp-steps li.in::after{transform:scaleX(1)}
+body[data-page="lp-umra-sertifikat"] .lp-steps li:hover,body[data-page="lp-umra-sertifikat"] .lp-cards .card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -28px rgba(14,22,54,.45)}
+body[data-page="lp-umra-sertifikat"] .lp-cards .card{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+body[data-page="lp-umra-sertifikat"] .lp-steps li.rv:nth-child(2),body[data-page="lp-umra-sertifikat"] .facts .rv:nth-child(2){--rv-d:90ms}
+body[data-page="lp-umra-sertifikat"] .lp-steps li.rv:nth-child(3),body[data-page="lp-umra-sertifikat"] .facts .rv:nth-child(3){--rv-d:180ms}
+body[data-page="lp-umra-sertifikat"] .facts .rv:nth-child(4){--rv-d:60ms}
+body[data-page="lp-umra-sertifikat"] .facts .rv:nth-child(5){--rv-d:150ms}
+body[data-page="lp-umra-sertifikat"] .facts .rv:nth-child(6){--rv-d:240ms}
+
+@media (max-width:900px){
+  .cb-grid{grid-template-columns:1fr}
+  .cb-stage{top:72px;z-index:3}
+  .cb-fit{box-shadow:0 16px 34px -18px rgba(14,22,54,.5)}
+}
+@media (max-width:520px){
+  .cb-two{grid-template-columns:1fr}
+  .cb-stage{top:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cs-hero::before,.cs-hero .cs-moon,.cs-hero h1,.cs-hero .lead,.cs-hero .kicker,.cs-hero .row{animation:none}
+  .cx-hand.write{animation-duration:.01s}
+  .cb-fit{transform:none!important}
+}
