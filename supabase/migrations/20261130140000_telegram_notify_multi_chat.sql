@@ -14,7 +14,8 @@ begin
     perform net.http_post(
       url     := 'https://api.telegram.org/bot' || v_token || '/sendMessage',
       body    := jsonb_build_object('chat_id', v_chat, 'text', p_text, 'disable_web_page_preview', true),
-      headers := '{"Content-Type":"application/json"}'::jsonb
+      headers := '{"Content-Type":"application/json"}'::jsonb,
+      timeout_milliseconds := 20000  -- Telegram иногда отвечает дольше 5 с (значение pg_net по умолчанию)
     );
   end loop;
 exception when others then
