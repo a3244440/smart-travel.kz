@@ -120,11 +120,14 @@
             <button type="button" data-w="2">Близким</button>
           </div>
           <textarea id="fWish" rows="3" maxlength="170" aria-label="Текст пожелания"></textarea></div>
+        <label class="cb-field cb-phone"><span>Ваш телефон <em>WhatsApp — нужен для скачивания</em></span>
+          <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 7__ ___ __ __" required aria-describedby="fPhoneErr"></label>
+        <p class="cb-err" id="fPhoneErr" role="alert" aria-live="polite"></p>
         <div class="cb-actions">
           <button type="button" class="btn" id="cbPdf"><span>Скачать PDF</span></button>
           <a class="btn ghost" id="cbWa" href="https://wa.me/77716666669" target="_blank" rel="noopener">Оформить поездку в WhatsApp</a>
         </div>
-        <p class="cb-note">Сертификат собирается прямо в браузере — имена никуда не отправляются. Поездку по сертификату оформляет менеджер: <a href="https://wa.me/77716666669" target="_blank" rel="noopener">+7 771 666 6669</a>.</p>
+        <p class="cb-note">Сертификат собирается прямо в браузере. Номер и имена получит только наш менеджер — он подскажет стоимость поездки и оформит её: <a href="https://wa.me/77716666669" target="_blank" rel="noopener">+7 771 666 6669</a>.</p>
       </form>
     </div>
   </section>

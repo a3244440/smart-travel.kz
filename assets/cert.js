@@ -120,9 +120,34 @@
   /* ---------- PDF ---------- */
   const load = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
   let libs;
+  /* телефон обязателен: заявка уходит менеджеру (таблица cert_leads → Telegram) */
+  const fPhone = $("#fPhone"), phoneBox = fPhone.closest(".cb-phone"), phoneErr = $("#fPhoneErr");
+  const digits = v => v.replace(/\D/g, "");
+  try { fPhone.value = localStorage.getItem("st_cert_phone") || ""; } catch(e){}
+  fPhone.addEventListener("input", () => { phoneBox.classList.remove("bad"); phoneErr.textContent = ""; });
+  function sendLead(){
+    const S = window.SITE || window.CONFIG || {};
+    const url = (S.supabaseUrl || "") + "/rest/v1/rpc/submit_cert_lead", key = S.supabaseKey;
+    if(!S.supabaseUrl || !key) return Promise.resolve();
+    const body = { p_phone:fPhone.value.trim(), p_recipient:f.name.value.trim(), p_from:f.from.value.trim(),
+      p_passengers:f.pas.value.trim(), p_format:FMT[f.fmt.value].name };
+    const ctl = "AbortController" in window ? new AbortController() : null;
+    const to = setTimeout(() => ctl && ctl.abort(), 6000);
+    return fetch(url, { method:"POST", headers:{ apikey:key, "Content-Type":"application/json" }, body:JSON.stringify(body), signal:ctl && ctl.signal })
+      .catch(() => {}).finally(() => clearTimeout(to));
+  }
   $("#cbPdf").addEventListener("click", async () => {
     const btn = $("#cbPdf"), label = btn.querySelector("span");
+    const d = digits(fPhone.value);
+    if(d.length < 10 || d.length > 15){
+      phoneBox.classList.remove("bad"); void phoneBox.offsetWidth; phoneBox.classList.add("bad");
+      phoneErr.textContent = "Укажите номер телефона — после этого сертификат скачается.";
+      fPhone.focus({ preventScroll:false });
+      return;
+    }
+    try { localStorage.setItem("st_cert_phone", fPhone.value.trim()); } catch(e){}
     btn.classList.add("busy"); label.textContent = "Готовим PDF…";
+    const lead = sendLead();
     try{
       libs = libs || Promise.all([load("/assets/vendor/html2canvas.min.js"), load("/assets/vendor/jspdf.umd.min.js")]);
       await libs;
@@ -142,6 +167,7 @@
       pdf.addImage(canvas.toDataURL("image/jpeg", .93), "JPEG", 0, 0, 297, 210);
       pdf.setProperties({ title:"Сертификат на Умру — smart-travel.kz" });
       const slug = f.name.value.trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+      await lead;
       pdf.save(`sertifikat-umra${slug ? "-" + slug : ""}.pdf`);
       label.textContent = "Готово ✓";
     }catch(e){
