@@ -39,8 +39,8 @@
     "Дорогие наши! Пусть каждый ваш шаг к Каабе будет лёгким, а дуа — принятыми. Да примет Аллах вашу Умру!",
     "Пусть Аллах сделает этот путь лёгким, примет ваши дуа и вернёт вас домой с чистым сердцем."
   ];
-  const f = { name:$("#fName"), from:$("#fFrom"), pas:$("#fPas"), fmt:$("#fFmt"), date:$("#fDate"), dir:$("#fDir"), wish:$("#fWish") };
-  const c = { name:$("#cName"), from:$("#cFrom"), pas:$("#cPas"), cls:$("#cClass"), fmt:$("#cFmt"), date:$("#cDate"), dir:$("#cDir"), wish:$("#cWish"), badge:$("#cBadge"), strip:$("#cStrip") };
+  const f = { name:$("#fName"), from:$("#fFrom"), pas:$("#fPas"), fmt:$("#fFmt"), date:$("#fDate"), wish:$("#fWish") };
+  const c = { name:$("#cName"), from:$("#cFrom"), pas:$("#cPas"), cls:$("#cClass"), fmt:$("#cFmt"), date:$("#cDate"), wish:$("#cWish"), badge:$("#cBadge"), strip:$("#cStrip") };
   const PH = { name:"Имя Фамилия", from:"" };
 
   // сегодняшняя дата по Казахстану
@@ -96,7 +96,6 @@
   f.pas.addEventListener("input", () => { pasTouched = f.pas.value.trim() !== ""; setText(c.pas, f.pas.value.trim(), false); });
   f.fmt.addEventListener("change", () => { syncFmt(); updateWa(); });
   f.date.addEventListener("change", syncDate);
-  f.dir.addEventListener("change", () => setText(c.dir, f.dir.value, true));
   f.wish.addEventListener("input", () => { syncWish(); document.querySelectorAll(".cb-chips button").forEach(b => b.classList.remove("on")); });
   document.querySelectorAll(".cb-chips button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".cb-chips button").forEach(x => x.classList.toggle("on", x === b));
