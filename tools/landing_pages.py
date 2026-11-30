@@ -343,7 +343,7 @@ PAGES = [
         "schema": "service", "area": "Шымкент",
     },
     {
-        "slug": "umra-sertifikat", "kicker": "Умра в подарок",
+        "slug": "umra-sertifikat", "kicker": "Умра в подарок", "builder": True,
         "h1": "Сертификат на Умру: подарить поездку в Мекку",
         "title": "Сертификат на Умру 2026 — подарок родителям | Smart Travel",
         "description": "Подарите Умру родителям: сертификат на поездку в Мекку и Медину — виза, перелёт, отели у Харама, гид-устаз. Даты выбирает получатель. Цена в WhatsApp.",
@@ -359,7 +359,7 @@ PAGES = [
         "sections": [
             ("Как подарить Умру", [("steps", [
                 ("Напишите нам", f"В WhatsApp {PHONE}: для кого подарок и какой формат поездки хотите подарить."),
-                ("Оформите сертификат", "Менеджер подскажет стоимость и что входит в поездку."),
+                ("Подпишите сертификат", "В конструкторе на этой странице впишите имя получателя и скачайте PDF. Менеджер подскажет стоимость и что входит в поездку."),
                 ("Вручите подарок", "Получатель связывается с менеджером, выбирает даты и оформляет визу по фото паспорта.")])]),
             ("Какой формат подарить", [("cards", [
                 ("Umra Family", "Для родителей и старшего поколения: спокойный темп, отели ближе к Хараму, помощь на каждом этапе."),
@@ -371,6 +371,7 @@ PAGES = [
         ],
         "faq": [("Сколько стоит сертификат на Умру?", f"Зависит от формата и состава поездки — Umra Family, Umra Youth или Umra Signature. Точную цену менеджер пришлёт в WhatsApp {PHONE}."),
                 ("Можно ли подарить Умру родителям?", "Да. Для родителей подходит формат Umra Family — спокойный темп и отели ближе к Хараму."),
+                ("Можно ли сделать сертификат онлайн?", "Да. В конструкторе на этой странице впишите имя получателя, от кого подарок, формат и пожелание — и скачайте сертификат в PDF для печати на A4. Саму поездку оформляет менеджер в WhatsApp " + PHONE + "."),
                 ("Что нужно получателю для поездки?", "Загранпаспорт, действующий не менее 6 месяцев с даты въезда, и фото. Визу оформим онлайн по фото паспорта."),
                 COMMON_FAQ["cities"], COMMON_FAQ["women"], COMMON_FAQ["guide"]],
         "kk": ("Умраға жолдама сертификаты: бағасы 2026", f"Ата-анаңызға немесе жақындарыңызға Умра сапарын сыйлаңыз: smart-travel.kz Умраға жолдама — сыйлық сертификатын рәсімдейді, ал күн мен форматты алушы менеджермен бірге таңдайды. Алматы мен Астанадан ұшу. Бағасын WhatsApp {PHONE} арқылы жібереміз."),
@@ -388,9 +389,15 @@ def block(b):
     if kind == "steps": return "<ol class=\"lp-steps\">" + "".join(f"<li><b>{e(t)}</b><span>{d}</span></li>" for t, d in val) + "</ol>"
     raise ValueError(kind)
 
+MOON = '<svg class="cs-moon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M18.82 9.06A12 12 0 1 0 31.47 24.52A10 10 0 0 1 18.82 9.06Z"/></svg>'
+PARTIAL = lambda n: open(os.path.join(ROOT, "tools", "partials", n)).read()
+
 def page(p):
-    facts = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in p["facts"])
+    b = p.get("builder")  # страница сертификата: живой конструктор, аят дня, анимации
+    rv = ' data-rv' if b else ''
+    facts = "".join(f"<div{rv}><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in p["facts"])
     secs = "".join(f"\n  <section class=\"wrap lp-sec\">\n    <h2 class=\"sec-title\">{e(h)}</h2>\n    {''.join(block(b) for b in blocks)}\n  </section>" for h, blocks in p["sections"])
+    if b: secs = secs.replace("<li><b>", "<li data-rv><b>")
     faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in p["faq"])
     rel = "".join(f"<a href=\"/{s}\">{e(BY[s]['h1'].split(':')[0])} →</a>" for s in p["related"])
     return f'''<!doctype html>
@@ -402,30 +409,30 @@ def page(p):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700{'&family=Great+Vibes&family=Bad+Script&family=Cormorant+Garamond:wght@500' if b else ''}&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/v2.css">
+<link rel="stylesheet" href="assets/v2.css">{'<link rel="stylesheet" href="assets/cert.css">' if b else ''}
 <script src="assets/config.js"></script>
 <script src="assets/i18n.js"></script>
 </head>
 <body data-page="lp-{p['slug']}">
 <main>
   <nav class="wrap lp-crumbs" aria-label="Навигация"><a href="/">Главная</a> <span aria-hidden="true">/</span> <span>{e(p['h1'].split(':')[0])}</span></nav>
-  <section class="wrap city-hero">
+  <section class="wrap city-hero{' cs-hero' if b else ''}">{MOON if b else ''}
     <span class="kicker">{e(p['kicker'])}</span>
     <h1>{e(p['h1'])}</h1>
     <p class="lead city-answer">{p['lead']}</p>
     <div class="row" style="display:flex;gap:12px;flex-wrap:wrap">
       <a class="btn" href="{WA}?text={e('Ассаляму алейкум! Пишу с сайта: ' + p['h1'])}" target="_blank" rel="noopener">Узнать цену и даты в WhatsApp</a>
-      <a class="btn ghost" href="/visa">Оформить визу онлайн</a>
+      {'<a class="btn ghost" href="#builder">Создать сертификат онлайн ↓</a>' if b else '<a class="btn ghost" href="/visa">Оформить визу онлайн</a>'}
     </div>
   </section>
-
+{PARTIAL("cert-builder.html") if b else ''}
   <section class="wrap">
     <dl class="facts">{facts}</dl>
   </section>{secs}
 
-  <section class="wrap faq">
+{PARTIAL("ayah.html") + chr(10) if b else ''}  <section class="wrap faq">
     <div class="faq-head">
       <div><h2>Вопросы и ответы</h2><p>Не нашли ответ — напишите нам, ответим лично.</p>
         <a class="btn ghost" href="{WA}" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
@@ -443,7 +450,7 @@ def page(p):
     <p class="city-links">{rel}<a href="/">UMRA YOUTH — главная →</a></p>
   </section>
 </main>
-<script src="assets/layout.js"></script>
+<script src="assets/layout.js"></script>{chr(10) + '<script src="assets/cert.js"></script>' if b else ''}
 </body>
 </html>
 '''
