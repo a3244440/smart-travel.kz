@@ -82,12 +82,10 @@
 .cx-line{position:relative;width:118mm;height:13mm;margin:1.2mm auto 0;border-bottom:.35mm dashed rgba(201,164,94,.75);
   display:flex;align-items:flex-end;justify-content:center}
 .cx-line.sm{height:9.5mm;margin-top:1.4mm}
-.cx-hand{display:block;white-space:nowrap;font:400 12.5mm/1 "Great Vibes",cursive;color:#EBD39B;padding:0 2mm .4mm;
+.cx-hand{display:block;white-space:nowrap;font:400 9.6mm/1 "Bad Script",cursive;color:#EBD39B;padding:0 2mm 1.2mm;
   text-shadow:0 0 2.4mm rgba(235,211,155,.28)}
-.cx-line.sm .cx-hand{font-size:8.2mm}
-/* казахские буквы (ә, ғ, қ, ң, ө, ұ, ү, һ, і) есть не во всех каллиграфических шрифтах — для них Bad Script */
-.cx-hand.kz{font-family:"Bad Script",cursive;font-size:9.6mm;padding-bottom:1.2mm}
-.cx-line.sm .cx-hand.kz{font-size:6.4mm}
+/* рукописный шрифт с понятными заглавными и всеми казахскими буквами */
+.cx-line.sm .cx-hand{font-size:6.4mm}
 .cx-hand.ph{opacity:.42}
 @property --wp{syntax:"<percentage>";inherits:false;initial-value:110%}
 .cx-hand.write{--wp:-10%;-webkit-mask-image:linear-gradient(90deg,#000 var(--wp),transparent calc(var(--wp) + 9%));mask-image:linear-gradient(90deg,#000 var(--wp),transparent calc(var(--wp) + 9%));

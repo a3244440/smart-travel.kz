@@ -464,7 +464,7 @@ def page(p):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700{'&family=Great+Vibes&family=Bad+Script&family=Cormorant+Garamond:wght@500' if b else ''}&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700{'&family=Bad+Script&family=Cormorant+Garamond:wght@500' if b else ''}&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/v2.css">{'<link rel="stylesheet" href="assets/cert.css">' if b else ''}
 <script src="assets/config.js"></script>

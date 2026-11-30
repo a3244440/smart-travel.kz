@@ -58,7 +58,6 @@
     const ph = !text && !!placeholder;
     el.textContent = text || placeholder || "";
     el.classList.toggle("ph", ph);
-    el.classList.toggle("kz", /[әғқңөұүһіӘҒҚҢӨҰҮҺІ]/.test(el.textContent));
     // подгоняем размер под ширину строки
     el.style.fontSize = "";
     const max = line.clientWidth * .96;
@@ -110,7 +109,7 @@
 
   syncFmt(); syncDate(); syncWish(); updateWa(); syncPas();
   // первое появление: имя-образец пишется, когда сертификат попадает в кадр
-  const fontsReady = document.fonts ? Promise.all([document.fonts.load('400 40px "Great Vibes"', "Имя Фамилия"), document.fonts.load('400 40px "Bad Script"', "әғқ")]).catch(() => {}) : Promise.resolve();
+  const fontsReady = document.fonts ? document.fonts.load('400 40px "Bad Script"', "Имя Фамилия әғқ").catch(() => {}) : Promise.resolve();
   const intro = () => fontsReady.then(() => write(c.name, f.name.value.trim(), PH.name));
   if("IntersectionObserver" in window){
     const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); setTimeout(intro, 350); } }, { threshold:.35 });
