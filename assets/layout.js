@@ -55,7 +55,7 @@
     header.innerHTML = `<div class="wrap">
       <a class="mark" href="/" aria-label="${esc(S.brand)} — ${t("nav.home")}"><span class="logo" role="img" aria-label="smart-travel.kz"><i></i><i></i></span></a>
       <a class="wordmark" href="/" tabindex="-1" aria-hidden="true"><span><i></i><i></i></span></a>
-      <nav class="main">${page==="admin" ? "" : link("/#tours","tours",t("nav.tours")) + link("/visa","visa",t("nav.visa")) + link("/guides","guides",t("nav.guides")) + link("/about","about",t("nav.about")) + link("/cabinet","cabinet",t("nav.cabinet"))}</nav>
+      <nav class="main">${page==="admin" ? "" : link("/#tours","tours",t("nav.tours")) + link("/visa","visa",t("nav.visa")) + link("/umra-sertifikat","lp-umra-sertifikat",t("nav.cert")) + link("/guides","guides",t("nav.guides")) + link("/about","about",t("nav.about")) + link("/cabinet","cabinet",t("nav.cabinet"))}</nav>
       <div class="tools">${langs}
         <button class="theme-btn" id="themeBtn" type="button" aria-label="${t(dark ? "theme.light" : "theme.dark")}" title="${t(dark ? "theme.light" : "theme.dark")}">${dark ? icons.sun : icons.moon}</button>
         ${page==="admin" ? "" : `<button class="burger" id="burgerBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="${t("nav.menu")}"><i></i><i></i></button>`}
@@ -63,7 +63,7 @@
       <div class="flight" aria-hidden="true"><i class="route"></i><i class="trail"></i>
         <svg class="plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div>
     </div>`;
-    if(page !== "admin") menu.innerHTML = `<nav class="menu-links">${[["/#tours","nav.tours"],["/visa","nav.visa"],["/guides","nav.guides"],["/about","nav.about"],["/cabinet","nav.cabinet"],["/#faq","nav.faq"]]
+    if(page !== "admin") menu.innerHTML = `<nav class="menu-links">${[["/#tours","nav.tours"],["/visa","nav.visa"],["/umra-sertifikat","nav.cert"],["/guides","nav.guides"],["/about","nav.about"],["/cabinet","nav.cabinet"],["/#faq","nav.faq"]]
         .map(([h,k],i) => `<a href="${h}" style="--i:${i}">${t(k)}</a>`).join("")}</nav>
       <div class="menu-foot"><a class="btn" href="${waLink("")}" target="_blank" rel="noopener">${t("foot.wa")}</a>
         <a class="menu-tel" href="${waLink("")}" target="_blank" rel="noopener" dir="ltr">${phone}</a>
