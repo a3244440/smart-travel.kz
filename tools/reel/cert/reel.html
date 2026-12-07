@@ -213,7 +213,7 @@ function write(cert, sel, p){ const h = cert.querySelector(sel), nib = h.nextEle
   nib.style.left = (x0 + w * q) + "px"; nib.style.opacity = p > .02 && p < .98 ? 1 : 0; }
 function type(el, text, p, caret){ const n = Math.round(text.length * clamp(p)); el.innerHTML = text.slice(0, n) + (caret ? '<i class="caret"></i>' : ""); }
 
-const T = 20;
+const T = 22;
 function seek(t){
   // фон
   $("#glow").style.transform = `scale(${1 + .08 * Math.sin(t * .6)}) translateY(${Math.sin(t * .4) * 30}px)`;
@@ -290,7 +290,7 @@ function seek(t){
   }
 
   // 6. финал 17.9–20
-  if(scene("#s6", t, 17.9, 20.1)){
+  if(scene("#s6", t, 17.9, 22.1)){
     const a = eo(lin(t, 17.9, 18.5));
     show($("#moon2"), a, (1 - a) * 40); $("#moon2").style.transform += ` rotate(${-20 + 20 * a}deg)`;
     show($("#f1"), lin(t, 18.0, 18.5), (1 - eo(lin(t, 18.0, 18.6))) * 60, 1, (1 - eo(lin(t, 18.0, 18.6))) * 10);
