@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Inter,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,2,2,70,70,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.80,0:00:06.30,S,,0,0,0,,{\fad(120,120)}Ассалаумағалейкум, балалар!\N{\fs44\b0\c&H8ACBE8&}Assalamu alaikum, my dears!
+Dialogue: 0,0:00:07.00,0:00:09.60,S,,0,0,0,,{\fad(120,120)}Уағалейкумассалам, апа!\N{\fs44\b0\c&H8ACBE8&}Wa alaikum assalam, Apa!
+Dialogue: 0,0:00:15.30,0:00:17.60,S,,0,0,0,,{\fad(120,120)}Балам, ауыз ти!\N{\fs44\b0\c&H8ACBE8&}Son, have a bite!
+Dialogue: 0,0:00:17.60,0:00:19.20,S,,0,0,0,,{\fad(120,120)}Апа, мен…\N{\fs44\b0\c&H8ACBE8&}Apa, I’m…
+Dialogue: 0,0:00:20.60,0:00:23.40,S,,0,0,0,,{\fad(120,120)}Тоңып қаласың!\N{\fs44\b0\c&H8ACBE8&}You’ll catch a cold!
+Dialogue: 0,0:00:24.30,0:00:27.80,S,,0,0,0,,{\fad(120,120)}Айналайын-ай, қандай сұлусың!\N{\fs44\b0\c&H8ACBE8&}Oh, my dear, how beautiful you are!
+Dialogue: 0,0:00:28.20,0:00:31.80,S,,0,0,0,,{\fad(120,120)}Немерем бар. Ерлан. Жақсы бала!\N{\fs44\b0\c&H8ACBE8&}I have a grandson. Erlan. A good boy!
+Dialogue: 0,0:00:32.20,0:00:35.40,S,,0,0,0,,{\fad(120,120)}Үлкеннің сыйын қайтармайды!\N{\fs44\b0\c&H8ACBE8&}You don’t refuse an elder’s gift!
+Dialogue: 0,0:00:36.30,0:00:39.90,S,,0,0,0,,{\fad(120,120)}Жолымыз ашық болсын! Аллаһ сақтасын!\N{\fs44\b0\c&H8ACBE8&}May our way be clear! May Allah protect us!
+Dialogue: 0,0:00:40.10,0:00:42.40,S,,0,0,0,,{\fad(120,120)}Әумин!\N{\fs44\b0\c&H8ACBE8&}Amin!
+Dialogue: 0,0:00:43.20,0:00:46.80,S,,0,0,0,,{\fad(120,120)}Құрт, қызым! Денсаулыққа!\N{\fs44\b0\c&H8ACBE8&}It’s kurt, dear! Good for your health!
+Dialogue: 0,0:00:48.30,0:00:51.80,S,,0,0,0,,{\fad(120,120)}Мадам… бұл не?\N{\fs44\b0\c&H8ACBE8&}Madam… what is this?
+Dialogue: 0,0:00:52.00,0:00:54.90,S,,0,0,0,,{\fad(120,120)}Қазы, балам! Ал, балаларыңа апар!\N{\fs44\b0\c&H8ACBE8&}It’s kazy, son! Take it to your kids!
+Dialogue: 0,0:00:55.30,0:00:57.80,S,,0,0,0,,{\fad(120,120)}Қош келдіңіз, қажы ана!\N{\fs44\b0\c&H8ACBE8&}Marhaba, hajjah! Welcome, pilgrim!
+Dialogue: 0,0:00:58.30,0:01:00.60,S,,0,0,0,,{\fad(120,120)}Апа!\N{\fs44\b0\c&H8ACBE8&}Grandma!
+Dialogue: 0,0:01:03.00,0:01:06.20,S,,0,0,0,,{\fad(120,120)}Ерлан! Міне, қызым — сол!\N{\fs44\b0\c&H8ACBE8&}Erlan! Look, that’s the girl!
+Dialogue: 0,0:01:10.60,0:01:16.00,S,,0,0,0,,{\fad(120,120)}Жолда кездескеннің бәріне дұға етемін…\N{\fs44\b0\c&H8ACBE8&}I’ll pray for everyone I met on the way…
