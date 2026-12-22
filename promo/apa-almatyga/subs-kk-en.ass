@@ -1,0 +1,26 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Inter,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,2,2,70,70,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:04.20,S,,0,0,0,,{\fad(120,120)}Әже… поезд тоғызда ғой. Неге біз тағы да ерте бара жатырмыз?\N{\fs44\b0\c&H8ACBE8&}Grandma… the train is at nine. Why are we going so early again?
+Dialogue: 0,0:00:04.30,0:00:06.80,S,,0,0,0,,{\fad(120,120)}Балам, ерте барған дұрыс!\N{\fs44\b0\c&H8ACBE8&}Dear, it’s better to be early!
+Dialogue: 0,0:00:12.20,0:00:16.50,S,,0,0,0,,{\fad(120,120)}Күлән! Ет қой! Ертең таңертең жетемін!\N{\fs44\b0\c&H8ACBE8&}Kulan! Put the meat on! I’ll be there tomorrow morning!
+Dialogue: 0,0:00:16.60,0:00:20.60,S,,0,0,0,,{\fad(120,120)}Қойдым, қойдым! Бір қойды сойдық!\N{\fs44\b0\c&H8ACBE8&}Already did! We slaughtered a whole sheep!
+Dialogue: 0,0:00:24.20,0:00:26.70,S,,0,0,0,,{\fad(120,120)}Кімнің баласысың, балам?\N{\fs44\b0\c&H8ACBE8&}Whose son are you, dear?
+Dialogue: 0,0:00:26.80,0:00:28.70,S,,0,0,0,,{\fad(120,120)}Сапардың…\N{\fs44\b0\c&H8ACBE8&}Sapar’s…
+Dialogue: 0,0:00:28.80,0:00:32.60,S,,0,0,0,,{\fad(120,120)}Ойбай, туысқанымсың ғой!\N{\fs44\b0\c&H8ACBE8&}Oh my, you’re my relative!
+Dialogue: 0,0:00:36.20,0:00:40.40,S,,0,0,0,,{\fad(120,120)}Әже, поезд сегізде келеді ғой… неге бесте келдік?\N{\fs44\b0\c&H8ACBE8&}Grandma, the train arrives at eight… why did we come at five?
+Dialogue: 0,0:00:40.50,0:00:43.20,S,,0,0,0,,{\fad(120,120)}Қызым, ерте барған дұрыс!\N{\fs44\b0\c&H8ACBE8&}Dear, it’s better to be early!
+Dialogue: 0,0:00:45.20,0:00:47.40,S,,0,0,0,,{\fad(120,120)}Қарағым-ау!\N{\fs44\b0\c&H8ACBE8&}My dear!
+Dialogue: 0,0:00:48.20,0:00:50.00,S,,0,0,0,,{\fad(120,120)}Сендер де бесте келдіңдер ме?\N{\fs44\b0\c&H8ACBE8&}You came at five too?
+Dialogue: 0,0:00:50.00,0:00:51.80,S,,0,0,0,,{\fad(120,120)}Иә…\N{\fs44\b0\c&H8ACBE8&}Yes…
+Dialogue: 0,0:00:52.00,0:00:56.00,S,,0,0,0,,{\fad(120,120)}Күлән… Міне, қызым — сол!\N{\fs44\b0\c&H8ACBE8&}Kulan… That’s the one for him!
+Dialogue: 0,0:00:56.00,0:00:59.80,S,,0,0,0,,{\fad(120,120)}Келесі жылы бірге Умраға барамыз!\N{\fs44\b0\c&H8ACBE8&}Next year we go to Umrah together!
