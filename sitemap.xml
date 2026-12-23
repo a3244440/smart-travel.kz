@@ -101,6 +101,24 @@
     <image:image>
       <image:loc>https://smart-travel.kz/assets/cert/sertifikat-na-umru-family.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://smart-travel.kz/assets/cert/sertifikat-na-umru-sky-ru.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://smart-travel.kz/assets/cert/sertifikat-na-umru-sky-kk.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://smart-travel.kz/assets/cert/sertifikat-na-umru-gold-ru.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://smart-travel.kz/assets/cert/sertifikat-na-umru-gold-kk.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://smart-travel.kz/assets/cert/sertifikat-na-umru-water-ru.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://smart-travel.kz/assets/cert/sertifikat-na-umru-water-kk.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://smart-travel.kz/halal-kruiz</loc>

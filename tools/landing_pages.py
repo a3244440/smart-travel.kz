@@ -359,12 +359,26 @@ PAGES = [
         "og": "/assets/cert/sertifikat-na-umru-og.jpg",
         "sections": [
             ("Примеры сертификата на Умру", [
-                ("p", "Так выглядит готовый подарочный сертификат на Умру: посадочный талон в Мекку и Медину, имя получателя каллиграфией и ваше пожелание. Его можно скачать в PDF и распечатать на A4."),
+                ("p", "В конструкторе четыре дизайна — «Посадочный талон», «Билет на Умру», «Моя первая Умра» и «Умра Мубарак» — на русском или казахском языке. "
+                      "Имя получателя и пожелание появляются на сертификате сразу, готовый сертификат скачивается в PDF и печатается на A4."),
                 ("figs", [
                     ("/assets/cert/sertifikat-na-umru-vip.jpg", "Подарочный сертификат на Умру Umra Signature VIP от smart-travel.kz — Умра в подарок маме и папе",
                      "Сертификат на Умру · Umra Signature (VIP)", 1600, 1133),
                     ("/assets/cert/sertifikat-na-umru-family.jpg", "Подарочный сертификат на Умру Umra Family — Умра в подарок маме, smart-travel.kz",
-                     "Сертификат на Умру · Umra Family", 1600, 1133)])]),
+                     "Сертификат на Умру · Umra Family", 1600, 1133),
+                    ("/assets/cert/sertifikat-na-umru-sky-ru.jpg", "Подарочный сертификат «Моя первая Умра» — Умра в подарок маме и папе, smart-travel.kz",
+                     "«Моя первая Умра» · на русском", 1600, 1133),
+                    ("/assets/cert/sertifikat-na-umru-sky-kk.jpg", "Менің алғашқы ұмрам — Ұмраға сыйлық сертификаты ата-анаға, smart-travel.kz",
+                     "«Менің алғашқы ұмрам» · қазақша", 1600, 1133)]),
+                ("figs", [
+                    ("/assets/cert/sertifikat-na-umru-gold-ru.jpg", "Сертификат «Билет на Умру» — подарочный сертификат на Умру с Каабой на закате, smart-travel.kz",
+                     "«Билет на Умру»", 1130, 1600),
+                    ("/assets/cert/sertifikat-na-umru-gold-kk.jpg", "Ұмраға билет — Ұмраға сыйлық сертификаты, smart-travel.kz",
+                     "«Ұмраға билет» · қазақша", 1130, 1600),
+                    ("/assets/cert/sertifikat-na-umru-water-ru.jpg", "Сертификат на Умру «Умра Мубарак» в акварельном стиле — подарок родителям, smart-travel.kz",
+                     "«Умра Мубарак»", 1130, 1600),
+                    ("/assets/cert/sertifikat-na-umru-water-kk.jpg", "Ұмраңыз мүбәрак болсын — Ұмраға сыйлық сертификаты ата-анаға, smart-travel.kz",
+                     "«Ұмраңыз мүбәрак болсын» · қазақша", 1130, 1600)])]),
             ("Как подарить Умру", [("steps", [
                 ("Напишите нам", f"В WhatsApp {PHONE}: для кого подарок и какой формат поездки хотите подарить."),
                 ("Подпишите сертификат", "В конструкторе на этой странице впишите имя получателя и скачайте PDF. Менеджер подскажет стоимость и что входит в поездку."),
@@ -448,7 +462,7 @@ def block(b):
     if kind == "p": return f"<p class=\"lp-p\">{val}</p>"
     if kind == "list": return "<ul class=\"lp-list\">" + "".join(f"<li>{x}</li>" for x in val) + "</ul>"
     if kind == "cards": return "<div class=\"values lp-cards\">" + "".join(f"<div class=\"card\"><h3>{e(t)}</h3><p>{d}</p></div>" for t, d in val) + "</div>"
-    if kind == "figs": return "<div class=\"lp-figs\">" + "".join(
+    if kind == "figs": return "<div class=\"lp-figs" + (" port" if all(h > w for *_, w, h in val) else "") + "\">" + "".join(
         f"<figure data-rv><img src=\"{src}\" alt=\"{e(alt)}\" width=\"{w}\" height=\"{h}\" loading=\"lazy\" decoding=\"async\"><figcaption>{e(cap)}</figcaption></figure>"
         for src, alt, cap, w, h in val) + "</div>"
     if kind == "steps": return "<ol class=\"lp-steps\">" + "".join(f"<li><b>{e(t)}</b><span>{d}</span></li>" for t, d in val) + "</ol>"
