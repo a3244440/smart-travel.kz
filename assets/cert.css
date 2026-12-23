@@ -119,6 +119,99 @@
 .cx.still .cx-hand.ph{visibility:hidden}
 .cx.still .cx-nib{display:none}
 
+/* ---------- дизайны сертификата: «Посадочный талон» (по умолчанию) + 4 листовых ---------- */
+.cx-deco{position:absolute;inset:0;pointer-events:none;display:none}
+.cx-deco svg{position:absolute;inset:0;width:100%;height:100%;display:none}
+.cx.sheet .cx-deco{display:block}
+.cx.t-classic .d-classic,.cx.t-emerald .d-emerald,.cx.t-minimal .d-minimal,.cx.t-kz .d-kz{display:block}
+.cx-pasw{display:block}
+
+/* общая раскладка листа: сверху заголовок и имя, снизу полоса с данными поездки */
+.cx.sheet .cx-frame,.cx.sheet .cx-photo,.cx.sheet .cx-strip,.cx.sheet .cx-notch,.cx.sheet .cx-bar svg{display:none}
+.cx.sheet .cx-right::before{display:block;left:calc(var(--band-x,26mm) - 4mm);right:calc(var(--band-x,26mm) - 4mm);top:-6mm;bottom:auto;border-left:0;border-top:.3mm solid var(--rule,var(--line,#D9C59B))}
+.cx.sheet .cx-ticket{left:0;top:0;width:297mm;height:210mm;border-radius:0;box-shadow:none;overflow:visible;grid-template-columns:1fr;grid-template-rows:1fr auto}
+.cx.sheet .cx-left{background:transparent;color:inherit;overflow:visible}
+.cx.sheet .cx-head{left:0;right:0;top:var(--head-top,30mm)}
+.cx.sheet .cx-give{left:0;right:0;bottom:var(--give-bot,12mm)}
+.cx.sheet .cx-line{width:150mm}
+.cx.sheet .cx-right{background:transparent;padding:0 var(--band-x,26mm) var(--band-b,19mm);display:grid;
+  grid-template-columns:32mm 1.2fr 1fr 1fr;grid-template-areas:"logo pas r1 r2" "logo wish wish bar";column-gap:5.5mm;row-gap:4mm;align-items:start}
+.cx.sheet .cx-logo{grid-area:logo;height:19mm;margin:0;align-self:center}
+.cx.sheet .cx-pasw{grid-area:pas}
+.cx.sheet .cx-row{margin:0;gap:3mm}
+.cx.sheet .cx-row.r1{grid-template-columns:1.45fr .55fr}
+.cx.sheet .cx-row.r1{grid-area:r1}
+.cx.sheet .cx-row.r2{grid-area:r2}
+.cx.sheet .cx-wish{grid-area:wish;margin:0}
+.cx.sheet .cx-bar{grid-area:bar;margin:0;align-self:end;text-align:right}
+.cx.sheet .cx-f{background:transparent;border-radius:0;padding:1.2mm 0 1.6mm;min-height:0;border-bottom:.3mm solid var(--line,#D9C59B);color:var(--val,var(--ink))}
+.cx.sheet .cx-f.pas{min-height:0}
+.cx.sheet .cx-wish .cx-f{border-bottom:0;font-size:2.95mm}
+.cx.sheet .cx-f.flash{animation:cxFlashS .7s ease}
+@keyframes cxFlashS{0%{color:var(--g)}100%{color:var(--val,var(--ink))}}
+.cx.sheet .cx-lab{color:var(--lab,var(--g2))}
+.cx.sheet .cx-go{color:var(--val,var(--ink));margin:0}
+.cx.sheet .cx-ct{color:var(--lab,var(--g2));letter-spacing:.08em;white-space:nowrap}
+.cx.sheet .cx-go{white-space:nowrap}
+.cx.sheet .cx-hand{text-shadow:none}
+.cx.sheet .cx-nib{background:radial-gradient(circle,#fff 0,var(--g) 40%,transparent 70%);box-shadow:0 0 3mm .6mm var(--g)}
+
+/* Классика с орнаментом — светлый лист, золотая рамка и гирих-звёзды */
+.cx.t-classic{background:#FBF5E8;--g:#B08A3E;--g2:#9C7631;--ink:#3B2A14;--val:#3B2A14;--lab:#A2803A;--line:#DCC9A0;--head-top:26mm}
+.cx.t-classic .cx-kick{color:#A2803A}
+.cx.t-classic .cx-title{font:500 18mm/1 "Cormorant Garamond","Forum",serif;letter-spacing:.14em;color:#3B2A14;margin-top:4mm}
+.cx.t-classic .cx-sub{color:#9C7631}
+.cx.t-classic .cx-badge{border-color:#B08A3E;color:#9C7631}
+.cx.t-classic .cx-line{border-bottom:.3mm solid #D3BC8C}
+.cx.t-classic .cx-hand{color:#8A6424}
+.cx.t-classic .cx-ar{color:#A2803A}
+
+/* Изумруд — тёмно-зелёный, золотая арка михраба */
+.cx.t-emerald{background:#0B3B2D;color:#F4EBD3;--g:#D8B56A;--g2:#D8B56A;--ink:#F4EBD3;--val:#F4EBD3;--lab:#D8B56A;--line:rgba(216,181,106,.45);--rule:rgba(216,181,106,.55);--head-top:38mm}
+.cx.t-emerald .cx-kick{color:#D8B56A}
+.cx.t-emerald .cx-title{color:#F6EEDA;font-size:15mm}
+.cx.t-emerald .cx-sub{color:#D8B56A}
+.cx.t-emerald .cx-line{width:138mm;border-bottom:.3mm solid rgba(216,181,106,.6)}
+.cx.t-emerald .cx-hand{color:#EBCB86}
+.cx.t-emerald .cx-ar{color:#D8B56A}
+
+/* Минимализм — белый лист, много воздуха, всё по левому краю */
+.cx.t-minimal{background:#FFFFFF;color:#111827;--g:#B8893A;--g2:#B8893A;--ink:#111827;--val:#111827;--lab:#9CA3AF;--line:#E5E7EB;--head-top:30mm;--band-x:28mm;--give-bot:16mm}
+.cx.t-minimal .cx-head,.cx.t-minimal .cx-give{left:34mm;right:28mm;text-align:left}
+.cx.t-minimal .cx-kick{color:#9CA3AF;letter-spacing:.38em}
+.cx.t-minimal .cx-title{font:300 13mm/1 "Manrope",sans-serif;letter-spacing:.34em;color:#111827;margin-top:5mm}
+.cx.t-minimal .cx-sub{justify-content:flex-start;font:500 5.4mm/1 "Manrope",sans-serif;color:#B8893A;margin-top:4.6mm}
+.cx.t-minimal .cx-badge{border-color:#E5E7EB;color:#6B7280}
+.cx.t-minimal .cx-line{margin-left:0;justify-content:flex-start;width:160mm;border-bottom:.3mm solid #E5E7EB}
+.cx.t-minimal .cx-hand{color:#111827;padding-left:0}
+.cx.t-minimal .cx-ar{color:#B8893A;text-align:left;direction:rtl;display:inline-block}
+.cx.t-minimal .cx-go{font-weight:700}
+
+/* Қазақ ою — бордовая рамка с «қошқар мүйіз», тексты на казахском */
+.cx.t-kz{background:#FBF3E4;--g:#C08A2E;--g2:#A8741F;--ink:#3A1A14;--val:#3A1A14;--lab:#A8741F;--line:#DFC796;--rule:#D9BE8C;--head-top:28mm;--band-x:30mm;--band-b:23mm;--give-bot:13mm}
+.cx.t-kz .cx-kick{color:#A8741F}
+.cx.t-kz .cx-title{color:#7B1E22;font-size:16mm}
+.cx.t-kz .cx-sub{color:#A8741F}
+.cx.t-kz .cx-badge{border-color:#C08A2E;color:#7B1E22}
+.cx.t-kz .cx-line{border-bottom:.3mm solid #D8B87A}
+.cx.t-kz .cx-hand{color:#7B1E22}
+.cx.t-kz .cx-ar{color:#A8741F}
+
+/* переключатель дизайна в форме */
+.cb-grid>*,.cb-form>*{min-width:0}
+.cb-themes{min-width:0;max-width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;text-transform:none;letter-spacing:0}
+.cb-themes button{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:7px 7px 9px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line,rgba(16,26,58,.14));background:transparent;color:var(--ink-2);font:600 12.5px/1.2 var(--sans,"Manrope",sans-serif);text-align:center;transition:all .25s}
+.cb-themes button:hover{border-color:var(--brass);color:var(--ink)}
+.cb-themes button.on{border-color:var(--brass);color:var(--ink);box-shadow:0 0 0 3px var(--brass-soft)}
+.cb-themes .sw{display:block;height:34px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sw-ticket{background:linear-gradient(90deg,#0E1636 0 62%,#FBF7EF 62%)}
+.sw-classic{background:#FBF5E8;box-shadow:inset 0 0 0 2px #FBF5E8,inset 0 0 0 3px #B08A3E!important}
+.sw-emerald{background:radial-gradient(circle at 50% 40%,#17614A,#072A20);box-shadow:inset 0 0 0 2px #0B3B2D,inset 0 0 0 3px #D8B56A!important}
+.sw-minimal{background:#fff;box-shadow:inset 0 0 0 1px #E5E7EB!important;position:relative}
+.sw-minimal::after{content:"";position:absolute;left:9px;top:8px;width:2px;height:16px;background:#B8893A}
+.sw-kz{background:#FBF3E4;box-shadow:inset 0 0 0 4px #7B1E22,inset 0 0 0 5px #E2B865!important}
+
 /* ---------- остальные блоки страницы ---------- */
 body[data-page="lp-umra-sertifikat"] .facts > div{transition:transform .4s var(--ease-out,ease),border-color .3s}
 body[data-page="lp-umra-sertifikat"] .facts > div:hover{transform:translateY(-4px)}
@@ -141,6 +234,9 @@ body[data-page="lp-umra-sertifikat"] .facts .rv:nth-child(6){--rv-d:240ms}
 }
 @media (max-width:520px){
   .cb-two{grid-template-columns:1fr}
+  .cb-themes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:104px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .cb-themes button{scroll-snap-align:start;font-size:12px;padding:6px 6px 8px}
+  .cb-themes .sw{height:28px}
   .cb-stage{top:64px}
 }
 @media (prefers-reduced-motion:reduce){

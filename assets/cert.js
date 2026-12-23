@@ -39,6 +39,16 @@
     "Дорогие наши! Пусть каждый ваш шаг к Каабе будет лёгким, а дуа — принятыми. Да примет Аллах вашу Умру!",
     "Пусть Аллах сделает этот путь лёгким, примет ваши дуа и вернёт вас домой с чистым сердцем."
   ];
+  const WISH_KK = [
+    "Бұл сапарыңыз берекелі болсын, иманыңызды нығайтып, жүрегіңізге тыныштық сыйласын. Алла Умраңызды қабыл етсін!",
+    "Қымбаттыларымыз! Қағбаға апарар әр қадамыңыз жеңіл, дұғаларыңыз қабыл болсын. Алла Умраңызды қабыл етсін!",
+    "Алла бұл жолды жеңіл етіп, дұғаларыңызды қабыл алып, сізді үйге пәк жүрекпен аман-есен қайтарсын."
+  ];
+  /* дизайны: ticket — посадочный талон (по умолчанию), остальные — листовые (.sheet) */
+  const THEMES = { ticket:"Посадочный талон", classic:"Классика", emerald:"Изумруд", minimal:"Минимализм", kz:"Қазақ ою" };
+  let theme = "ticket";
+  const kk = () => theme === "kz";
+  const wishes = () => kk() ? WISH_KK : WISH;
   const f = { name:$("#fName"), from:$("#fFrom"), pas:$("#fPas"), fmt:$("#fFmt"), date:$("#fDate"), wish:$("#fWish") };
   const c = { name:$("#cName"), from:$("#cFrom"), pas:$("#cPas"), cls:$("#cClass"), fmt:$("#cFmt"), date:$("#cDate"), wish:$("#cWish"), badge:$("#cBadge"), strip:$("#cStrip") };
   const PH = { name:"Имя Фамилия", from:"" };
@@ -86,7 +96,7 @@
   }
   const syncDate = () => { const [y, m, d] = (f.date.value || today).split("-"); setText(c.date, `${d}.${m}.${y}`, true); };
   const syncWish = () => setText(c.wish, f.wish.value.trim(), false);
-  const fromText = () => { const v = f.from.value.trim(); return v ? (/^(от|from)\s/i.test(v) ? v : "от " + v) : ""; };
+  const fromText = () => { const v = f.from.value.trim(); return v ? (kk() || /^(от|from)\s/i.test(v) ? v : "от " + v) : ""; };
 
   // имя «пишется» после паузы в наборе
   let tName, tFrom;
@@ -98,14 +108,41 @@
   f.wish.addEventListener("input", () => { syncWish(); document.querySelectorAll(".cb-chips button").forEach(b => b.classList.remove("on")); });
   document.querySelectorAll(".cb-chips button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".cb-chips button").forEach(x => x.classList.toggle("on", x === b));
-    f.wish.value = WISH[+b.dataset.w]; syncWish(); flash(c.wish);
+    f.wish.value = wishes()[+b.dataset.w]; syncWish(); flash(c.wish);
   }));
 
   function updateWa(){
     const who = f.name.value.trim();
-    const msg = `Ассаляму алейкум! Хочу оформить сертификат на Умру (${FMT[f.fmt.value].name})` + (who ? ` для: ${who}` : "") + ".";
+    const msg = `Ассаляму алейкум! Хочу оформить сертификат на Умру (${FMT[f.fmt.value].name}, дизайн «${THEMES[theme]}»)` + (who ? ` для: ${who}` : "") + ".";
     $("#cbWa").href = "https://wa.me/77716666669?text=" + encodeURIComponent(msg);
   }
+
+  /* ---------- выбор дизайна ---------- */
+  const kkEls = [...cert.querySelectorAll("[data-kk]")];
+  kkEls.forEach(el => el.dataset.ru = el.textContent);
+  const logo = $("#cLogo");
+  function setTheme(t, first){
+    if(!THEMES[t]) t = "ticket";
+    const wasKk = kk(), i = wishes().indexOf(f.wish.value.trim());
+    theme = t;
+    cert.className = "cx" + (t === "ticket" ? "" : " sheet t-" + t);
+    document.querySelectorAll(".cb-themes button").forEach(b => { const on = b.dataset.t === t; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+    kkEls.forEach(el => el.textContent = kk() ? el.dataset.kk : el.dataset.ru);
+    cert.lang = kk() ? "kk" : "ru";
+    logo.src = t === "emerald" ? "/assets/cert/logo-light.png" : "/assets/cert/logo.png";
+    // готовое пожелание переводим вместе с дизайном; своё — не трогаем
+    if(wasKk !== kk() && i >= 0){ f.wish.value = wishes()[i]; syncWish(); }
+    if(!first){
+      write(c.name, f.name.value.trim(), PH.name);
+      write(c.from, fromText(), "");
+      updateWa();
+      try { localStorage.setItem("st_cert_theme", t); } catch(e){}
+    }
+  }
+  document.querySelectorAll(".cb-themes button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.t)));
+  let saved = "ticket";
+  try { saved = new URLSearchParams(location.search).get("design") || localStorage.getItem("st_cert_theme") || "ticket"; } catch(e){}
+  setTheme(saved, true);
 
   syncFmt(); syncDate(); syncWish(); updateWa(); syncPas();
   // первое появление: имя-образец пишется, когда сертификат попадает в кадр
@@ -160,11 +197,11 @@
       box.append(copy); document.body.append(box);
       const imgs = [...copy.querySelectorAll("img")].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }));
       await Promise.all(imgs);
-      const canvas = await html2canvas(copy, { scale:2.6, backgroundColor:"#FAF6EE", useCORS:true, logging:false });
+      const canvas = await html2canvas(copy, { scale:2.6, backgroundColor:getComputedStyle(cert).backgroundColor || "#FAF6EE", useCORS:true, logging:false });
       box.remove();
       const pdf = new jspdf.jsPDF({ orientation:"landscape", unit:"mm", format:"a4", compress:true });
       pdf.addImage(canvas.toDataURL("image/jpeg", .93), "JPEG", 0, 0, 297, 210);
-      pdf.setProperties({ title:"Сертификат на Умру — smart-travel.kz" });
+      pdf.setProperties({ title:"Сертификат на Умру — smart-travel.kz", subject:THEMES[theme] });
       const slug = f.name.value.trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
       await lead;
       pdf.save(`sertifikat-umra${slug ? "-" + slug : ""}.pdf`);
