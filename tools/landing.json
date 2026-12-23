@@ -59,6 +59,8 @@
   ],
   "schema": "service",
   "area": "Алматы",
+  "og": null,
+  "images": null,
   "steps": null
  },
  "umrah-astana": {
@@ -121,6 +123,8 @@
   ],
   "schema": "service",
   "area": "Астана",
+  "og": null,
+  "images": null,
   "steps": null
  },
  "umra-2026": {
@@ -179,6 +183,8 @@
   ],
   "schema": "service",
   "area": null,
+  "og": null,
+  "images": null,
   "steps": null
  },
  "umra-bilet": {
@@ -223,6 +229,8 @@
   ],
   "schema": "service",
   "area": null,
+  "og": null,
+  "images": null,
   "steps": null
  },
  "viza-saudovskaya-araviya": {
@@ -267,6 +275,8 @@
   ],
   "schema": "service",
   "area": null,
+  "og": null,
+  "images": null,
   "steps": [
    [
     "Фото паспорта",
@@ -321,6 +331,8 @@
   ],
   "schema": "article",
   "area": null,
+  "og": null,
+  "images": null,
   "steps": [
    [
     "Виза",
@@ -385,6 +397,8 @@
   ],
   "schema": "howto",
   "area": null,
+  "og": null,
+  "images": null,
   "steps": [
    [
     "Ихрам и намерение",
@@ -445,6 +459,8 @@
   ],
   "schema": "article",
   "area": null,
+  "og": null,
+  "images": null,
   "steps": null
  },
  "umra-s-detmi": {
@@ -480,6 +496,8 @@
   ],
   "schema": "service",
   "area": null,
+  "og": null,
+  "images": null,
   "steps": null
  },
  "umra-v-ramadan": {
@@ -514,6 +532,8 @@
   ],
   "schema": "service",
   "area": null,
+  "og": null,
+  "images": null,
   "steps": null
  },
  "umrah-shymkent": {
@@ -562,6 +582,8 @@
   ],
   "schema": "service",
   "area": "Шымкент",
+  "og": null,
+  "images": null,
   "steps": [
    [
     "Выберите даты и формат",
@@ -634,6 +656,23 @@
   ],
   "schema": "service",
   "area": null,
+  "og": "/assets/cert/sertifikat-na-umru-og.jpg",
+  "images": [
+   [
+    "/assets/cert/sertifikat-na-umru-vip.jpg",
+    "Подарочный сертификат на Умру Umra Signature VIP от smart-travel.kz — Умра в подарок маме и папе",
+    "Сертификат на Умру · Umra Signature (VIP)",
+    1600,
+    1133
+   ],
+   [
+    "/assets/cert/sertifikat-na-umru-family.jpg",
+    "Подарочный сертификат на Умру Umra Family — Умра в подарок маме, smart-travel.kz",
+    "Сертификат на Умру · Umra Family",
+    1600,
+    1133
+   ]
+  ],
   "steps": [
    [
     "Напишите нам",
@@ -707,6 +746,8 @@
   ],
   "schema": "service",
   "area": null,
+  "og": null,
+  "images": null,
   "steps": [
    [
     "Стамбул",

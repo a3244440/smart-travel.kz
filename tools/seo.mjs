@@ -92,8 +92,14 @@ function landingPage(slug) {
     : { "@type": "Service", name: L.h1, serviceType: "Организация паломничества (Умра)", provider: { "@id": SITE_URL + "/#org" }, url: SITE_URL + path,
         areaServed: L.area ? { "@type": "City", name: L.area } : { "@type": "Country", name: "Казахстан" },
         hasOfferCatalog: { "@type": "OfferCatalog", name: "Форматы Умры", itemListElement: ["Umra Youth", "Umra Family", "Umra Signature"].map(n => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n } })) } };
+  // картинки страницы — для Google Картинок (ImageObject + image sitemap)
+  const images = (L.images || []).map(([src, alt, cap, w, h]) => ({ "@type": "ImageObject", contentUrl: SITE_URL + src, url: SITE_URL + src,
+    name: cap, caption: alt, width: w, height: h, creditText: SITE.brand, creator: { "@id": SITE_URL + "/#org" },
+    copyrightNotice: "© " + SITE.brand, acquireLicensePage: SITE_URL + path }));
+  if (images.length) main.image = images.map(i => i.contentUrl);
   return { path, priority: "0.9", nolang: true, title: L.title, description: L.description, kw: L.kw,
-    schema: () => [main, faq, crumbs(name, path)] };
+    og: L.og, images: images.map(i => ({ loc: i.contentUrl, title: i.name, caption: i.caption })),
+    schema: () => [main, faq, crumbs(name, path), ...images] };
 }
 
 const PAGES = {
@@ -171,7 +177,7 @@ function head(file, p) {
       `<meta property="og:title" content="${attr(title)}">`,
       `<meta property="og:description" content="${attr(p.description)}">`,
       `<meta property="og:url" content="${url}">`,
-      `<meta property="og:image" content="${SITE_URL}/assets/og.jpg">`,
+      `<meta property="og:image" content="${SITE_URL}${p.og || "/assets/og.jpg"}">`,
       `<meta property="og:image:width" content="1200">`,
       `<meta property="og:image:height" content="630">`,
       `<meta name="twitter:card" content="summary_large_image">`
@@ -204,7 +210,8 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = Object.values(PAGES).filter(p => !p.noindex).map(p => {
   const u = SITE_URL + p.path;
   const alt = p.nolang ? "" : ["ru", "kk", "en", "ar"].map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${u}${l === "ru" ? "" : "?lang=" + l}"/>`).join("\n");
-  return `  <url>\n    <loc>${u}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${p.priority}</priority>\n${alt ? alt + "\n" : ""}  </url>`;
+  const img = (p.images || []).map(i => `    <image:image>\n      <image:loc>${i.loc}</image:loc>\n    </image:image>`).join("\n");
+  return `  <url>\n    <loc>${u}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${p.priority}</priority>\n${alt ? alt + "\n" : ""}${img ? img + "\n" : ""}  </url>`;
 });
-fs.writeFileSync(ROOT + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
+fs.writeFileSync(ROOT + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join("\n")}\n</urlset>\n`);
 console.log("SEO обновлено:", Object.keys(PAGES).join(", "), "+ sitemap.xml");

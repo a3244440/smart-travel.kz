@@ -356,7 +356,15 @@ PAGES = [
         "facts": [("Что это", "Подарочный сертификат на поездку на Умру"), ("Кому", "Родителям, супругу, близким"),
                   ("Форматы", "Umra Family, Umra Youth, Umra Signature (VIP)"), ("Вылеты", "Алматы и Астана"),
                   ("Цена", "По запросу — зависит от формата и состава поездки"), ("Как получить", f"Написать в WhatsApp {PHONE}")],
+        "og": "/assets/cert/sertifikat-na-umru-og.jpg",
         "sections": [
+            ("Примеры сертификата на Умру", [
+                ("p", "Так выглядит готовый подарочный сертификат на Умру: посадочный талон в Мекку и Медину, имя получателя каллиграфией и ваше пожелание. Его можно скачать в PDF и распечатать на A4."),
+                ("figs", [
+                    ("/assets/cert/sertifikat-na-umru-vip.jpg", "Подарочный сертификат на Умру Umra Signature VIP от smart-travel.kz — Умра в подарок маме и папе",
+                     "Сертификат на Умру · Umra Signature (VIP)", 1600, 1133),
+                    ("/assets/cert/sertifikat-na-umru-family.jpg", "Подарочный сертификат на Умру Umra Family — Умра в подарок маме, smart-travel.kz",
+                     "Сертификат на Умру · Umra Family", 1600, 1133)])]),
             ("Как подарить Умру", [("steps", [
                 ("Напишите нам", f"В WhatsApp {PHONE}: для кого подарок и какой формат поездки хотите подарить."),
                 ("Подпишите сертификат", "В конструкторе на этой странице впишите имя получателя и скачайте PDF. Менеджер подскажет стоимость и что входит в поездку."),
@@ -440,6 +448,9 @@ def block(b):
     if kind == "p": return f"<p class=\"lp-p\">{val}</p>"
     if kind == "list": return "<ul class=\"lp-list\">" + "".join(f"<li>{x}</li>" for x in val) + "</ul>"
     if kind == "cards": return "<div class=\"values lp-cards\">" + "".join(f"<div class=\"card\"><h3>{e(t)}</h3><p>{d}</p></div>" for t, d in val) + "</div>"
+    if kind == "figs": return "<div class=\"lp-figs\">" + "".join(
+        f"<figure data-rv><img src=\"{src}\" alt=\"{e(alt)}\" width=\"{w}\" height=\"{h}\" loading=\"lazy\" decoding=\"async\"><figcaption>{e(cap)}</figcaption></figure>"
+        for src, alt, cap, w, h in val) + "</div>"
     if kind == "steps": return "<ol class=\"lp-steps\">" + "".join(f"<li><b>{e(t)}</b><span>{d}</span></li>" for t, d in val) + "</ol>"
     raise ValueError(kind)
 
@@ -515,6 +526,7 @@ for p in PAGES:
     open(os.path.join(ROOT, p["slug"] + ".html"), "w").write(page(p))
 # данные для tools/seo.mjs: заголовки, описания, ключи, вопросы для разметки
 meta = {p["slug"]: {k: p[k] for k in ("h1", "title", "description", "kw", "faq", "schema")} | {
-    "area": p.get("area"), "steps": next((b[1] for h, bl in p["sections"] for b in bl if b[0] == "steps"), None)} for p in PAGES}
+    "area": p.get("area"), "og": p.get("og"),
+    "images": [x for h, bl in p["sections"] for b in bl if b[0] == "figs" for x in b[1]] or None, "steps": next((b[1] for h, bl in p["sections"] for b in bl if b[0] == "steps"), None)} for p in PAGES}
 json.dump(meta, open(os.path.join(ROOT, "tools", "landing.json"), "w"), ensure_ascii=False, indent=1)
 print("ok:", ", ".join(p["slug"] + ".html" for p in PAGES))
