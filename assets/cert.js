@@ -15,6 +15,7 @@
     const kz = siteKk();
     pkEls.forEach(el => el.innerHTML = kz ? el.dataset.pk : el.dataset.pkRu);
     phEls.forEach(el => el.placeholder = kz ? el.dataset.pkPh : el.dataset.pkRuPh);
+    document.querySelectorAll("[data-pk-src]").forEach(im => { im.dataset.pkRuSrc = im.dataset.pkRuSrc || im.getAttribute("src"); im.src = kz ? im.dataset.pkSrc : im.dataset.pkRuSrc; });
     const tk = document.body.dataset.pkTitle;
     if(tk) document.title = kz ? tk : ruTitle;
   }
@@ -30,6 +31,20 @@
   const scale = () => fit.style.setProperty("--k", fit.clientWidth / ((portrait ? 210 : 297) * MM));
   scale();
   if("ResizeObserver" in window) new ResizeObserver(scale).observe(fit); else addEventListener("resize", scale);
+
+  /* колода сертификатов на первом экране: верхняя карта уходит назад каждые 3 с */
+  (() => {
+    const cards = [...document.querySelectorAll(".cs-card")];
+    if(cards.length < 2 || still) return;
+    let order = cards.slice(), busy = false;
+    const place = () => order.forEach((c, i) => { c.classList.remove("p0","p1","p2","p3","out"); c.classList.add("p" + i); });
+    setInterval(() => {
+      if(busy || document.hidden) return;
+      busy = true;
+      order[0].classList.add("out");
+      setTimeout(() => { order.push(order.shift()); place(); busy = false; }, 520);
+    }, 3000);
+  })();
 
   /* лёгкий 3D-наклон и блик под курсором (только мышь) */
   if(!still && matchMedia("(pointer:fine)").matches){

@@ -472,6 +472,17 @@ def block(b, K=lambda s: ""):
     raise ValueError(kind)
 
 MOON = '<svg class="cs-moon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M18.82 9.06A12 12 0 1 0 31.47 24.52A10 10 0 0 1 18.82 9.06Z"/></svg>'
+SHOW = """    <a class="cs-show" href="#builder" aria-label="Создать сертификат онлайн">
+      <span class="cs-deck" aria-hidden="true">
+        <img class="cs-card p0" src="/assets/cert/sertifikat-na-umru-sky-ru.jpg" data-pk-src="/assets/cert/sertifikat-na-umru-sky-kk.jpg" alt="" width="1600" height="1133">
+        <img class="cs-card p1" src="/assets/cert/sertifikat-na-umru-gold-ru.jpg" data-pk-src="/assets/cert/sertifikat-na-umru-gold-kk.jpg" alt="" width="1130" height="1600">
+        <img class="cs-card p2" src="/assets/cert/sertifikat-na-umru-water-ru.jpg" data-pk-src="/assets/cert/sertifikat-na-umru-water-kk.jpg" alt="" width="1130" height="1600">
+        <img class="cs-card p3" src="/assets/cert/sertifikat-na-umru-vip.jpg" alt="" width="1600" height="1133">
+        <span class="cs-pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+      </span>
+      <span class="cs-cta"><b data-pk="Сертификатты онлайн жасаңыз">Создайте сертификат онлайн</b><small data-pk="4 дизайн · орысша және қазақша · PDF бір минутта">4 дизайна · русский и қазақша · PDF за минуту</small><i aria-hidden="true">→</i></span>
+    </a>
+"""
 PARTIAL = lambda n: open(os.path.join(ROOT, "tools", "partials", n)).read()
 
 def page(p):
@@ -504,7 +515,7 @@ def page(p):
 <body data-page="lp-{p['slug']}"{f' data-pk-title="{e(p["kk_title"])}"' if p.get("kk_title") else ''}>
 <main>
   <nav class="wrap lp-crumbs" aria-label="Навигация"><a href="/"{K('Главная')}>Главная</a> <span aria-hidden="true">/</span> <span{K(p['h1'].split(':')[0])}>{e(p['h1'].split(':')[0])}</span></nav>
-  <section class="wrap city-hero{' cs-hero' if b else ''}">{MOON if b else ''}
+  <section class="wrap city-hero{' cs-hero' if b else ''}">{MOON if b else ''}{chr(10) + SHOW if b else ''}
     <span class="kicker"{K(p['kicker'])}>{e(p['kicker'])}</span>
     <h1{K(p['h1'])}>{e(p['h1'])}</h1>
     <p class="lead city-answer"{K(p['lead'])}>{p['lead']}</p>
