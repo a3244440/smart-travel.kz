@@ -14,7 +14,7 @@
 @keyframes csFloat{50%{transform:translateY(-12px) rotate(-6deg)}}
 
 /* ---------- первый экран: колода сертификатов справа → к конструктору ---------- */
-.cs-show{display:flex;flex-direction:column;align-items:center;gap:14px;text-decoration:none;color:var(--ink);margin:34px auto 0;width:min(100%,360px)}
+.cs-show{display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--ink);margin:34px auto 0;width:min(100%,360px)}
 .cs-deck{position:relative;display:block;width:100%;aspect-ratio:1/1;animation:csFloat 7s ease-in-out infinite}
 .cs-card{position:absolute;left:50%;top:50%;width:auto;height:auto;max-width:80%;max-height:80%;border-radius:10px;
   box-shadow:0 26px 50px -24px rgba(14,22,54,.55),0 6px 16px -8px rgba(14,22,54,.3);
@@ -29,7 +29,7 @@
   background:var(--brass);color:#fff;box-shadow:0 12px 26px -10px rgba(166,124,48,.8);animation:csPen 2.6s ease-in-out infinite}
 .cs-pen svg{width:26px;height:26px}
 @keyframes csPen{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(-10px,-4px) rotate(-8deg)}60%{transform:translate(6px,-8px) rotate(6deg)}}
-.cs-cta{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:14px;width:100%;padding:14px 18px;border-radius:18px;
+.cs-cta{position:relative;display:grid;text-decoration:none;color:var(--ink);grid-template-columns:1fr auto;align-items:center;column-gap:14px;width:100%;padding:14px 18px;border-radius:18px;
   background:var(--bg-2);border:1px solid var(--line-2,rgba(16,26,58,.1));box-shadow:0 18px 40px -28px rgba(14,22,54,.45);overflow:hidden;transition:transform .35s,box-shadow .35s}
 .cs-cta b{font:800 18px/1.2 var(--sans,"Manrope",sans-serif)}
 .cs-cta small{grid-column:1;font:500 13px/1.35 var(--sans,"Manrope",sans-serif);color:var(--ink-2);margin-top:3px}
@@ -37,7 +37,7 @@
 @keyframes csNudge{0%,100%{transform:none}50%{transform:translateY(4px)}}
 .cs-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(217,178,106,.28) 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:csShine 3.6s ease-in-out infinite}
 @keyframes csShine{0%,55%{background-position:-150% 0}100%{background-position:150% 0}}
-.cs-show:hover .cs-cta{transform:translateY(-3px);box-shadow:0 24px 46px -26px rgba(14,22,54,.55)}
+.cs-cta:hover{transform:translateY(-3px);box-shadow:0 24px 46px -26px rgba(14,22,54,.55)}
 @media (max-width:1099px){
   .cs-hero{display:flex;flex-direction:column;align-items:flex-start}
   .cs-hero .cs-show{order:10;align-self:center;width:min(100%,320px)}
@@ -46,6 +46,21 @@
   .cs-hero{padding-right:470px;min-height:540px}
   .cs-hero .cs-show{position:absolute;right:0;top:50%;transform:translateY(-46%);width:430px;margin:0}
   .cs-hero .cs-moon{right:auto;left:clamp(560px,52vw,760px);top:20px}
+}
+.cs-show{-webkit-tap-highlight-color:transparent}
+.cs-nav{position:absolute;z-index:7;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:1px solid var(--line-2,rgba(16,26,58,.12));
+  background:var(--bg-2);color:var(--ink);font:600 26px/1 var(--sans,"Manrope",sans-serif);display:grid;place-items:center;padding:0 0 3px;cursor:pointer;
+  box-shadow:0 10px 24px -14px rgba(14,22,54,.55);touch-action:manipulation}
+.cs-nav.prev{left:0}.cs-nav.next{right:0}
+.cs-nav:hover{border-color:var(--brass)}
+.cs-dots{display:flex;gap:7px;justify-content:center}
+.cs-dots i{width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.18;transition:opacity .3s,width .3s}
+.cs-dots i.on{opacity:.7;width:18px;border-radius:4px}
+@media (max-width:1099px){
+  /* на телефоне без движения: только ручное листание стрелками */
+  .cs-deck,.cs-pen,.cs-cta i,.cs-cta::after{animation:none}
+  .cs-card{transition:opacity .25s ease;will-change:auto}
+  .cs-pen{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .cs-deck,.cs-pen,.cs-cta i,.cs-cta::after{animation:none}

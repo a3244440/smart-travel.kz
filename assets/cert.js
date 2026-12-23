@@ -32,18 +32,35 @@
   scale();
   if("ResizeObserver" in window) new ResizeObserver(scale).observe(fit); else addEventListener("resize", scale);
 
-  /* колода сертификатов на первом экране: верхняя карта уходит назад каждые 3 с */
+  /* колода сертификатов на первом экране: стрелки листают дизайны;
+     на компьютере ещё и сама листается каждые 4 с, на телефоне — только вручную */
   (() => {
-    const cards = [...document.querySelectorAll(".cs-card")];
-    if(cards.length < 2 || still) return;
-    let order = cards.slice(), busy = false;
-    const place = () => order.forEach((c, i) => { c.classList.remove("p0","p1","p2","p3","out"); c.classList.add("p" + i); });
-    setInterval(() => {
-      if(busy || document.hidden) return;
-      busy = true;
-      order[0].classList.add("out");
-      setTimeout(() => { order.push(order.shift()); place(); busy = false; }, 520);
-    }, 3000);
+    const cards = [...document.querySelectorAll(".cs-card")], dots = [...document.querySelectorAll(".cs-dots i")];
+    if(cards.length < 2) return;
+    const wide = matchMedia("(min-width:1100px)");
+    let order = cards.slice(), busy = false, timer = 0;
+    const place = () => {
+      order.forEach((c, i) => { c.classList.remove("p0","p1","p2","p3","out"); c.classList.add("p" + i); });
+      dots.forEach((d, i) => d.classList.toggle("on", i === +order[0].dataset.i));
+    };
+    function go(dir){
+      if(busy) return;
+      if(dir < 0){ order.unshift(order.pop()); place(); return; }
+      if(wide.matches && !still){
+        busy = true; order[0].classList.add("out");
+        setTimeout(() => { order.push(order.shift()); place(); busy = false; }, 520);
+      } else { order.push(order.shift()); place(); }
+    }
+    const auto = () => { clearInterval(timer); if(wide.matches && !still) timer = setInterval(() => { if(!document.hidden) go(1); }, 4000); };
+    document.querySelector(".cs-nav.next").addEventListener("click", () => { go(1); auto(); });
+    document.querySelector(".cs-nav.prev").addEventListener("click", () => { go(-1); auto(); });
+    // свайп по колоде на телефоне
+    let x0 = null;
+    const deck = document.querySelector(".cs-deck");
+    deck.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive:true });
+    deck.addEventListener("touchend", e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 40){ go(dx < 0 ? 1 : -1); auto(); } }, { passive:true });
+    try { wide.addEventListener("change", auto); } catch(e){}
+    auto();
   })();
 
   /* лёгкий 3D-наклон и блик под курсором (только мышь) */

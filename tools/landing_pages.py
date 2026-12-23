@@ -472,16 +472,19 @@ def block(b, K=lambda s: ""):
     raise ValueError(kind)
 
 MOON = '<svg class="cs-moon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M18.82 9.06A12 12 0 1 0 31.47 24.52A10 10 0 0 1 18.82 9.06Z"/></svg>'
-SHOW = """    <a class="cs-show" href="#builder" aria-label="Создать сертификат онлайн">
-      <span class="cs-deck" aria-hidden="true">
-        <img class="cs-card p0" src="/assets/cert/sertifikat-na-umru-sky-ru.jpg" data-pk-src="/assets/cert/sertifikat-na-umru-sky-kk.jpg" alt="" width="1600" height="1133">
-        <img class="cs-card p1" src="/assets/cert/sertifikat-na-umru-gold-ru.jpg" data-pk-src="/assets/cert/sertifikat-na-umru-gold-kk.jpg" alt="" width="1130" height="1600">
-        <img class="cs-card p2" src="/assets/cert/sertifikat-na-umru-water-ru.jpg" data-pk-src="/assets/cert/sertifikat-na-umru-water-kk.jpg" alt="" width="1130" height="1600">
-        <img class="cs-card p3" src="/assets/cert/sertifikat-na-umru-vip.jpg" alt="" width="1600" height="1133">
-        <span class="cs-pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-      </span>
-      <span class="cs-cta"><b data-pk="Сертификатты онлайн жасаңыз">Создайте сертификат онлайн</b><small data-pk="4 дизайн · орысша және қазақша · PDF бір минутта">4 дизайна · русский и қазақша · PDF за минуту</small><i aria-hidden="true">→</i></span>
-    </a>
+SHOW = """    <div class="cs-show">
+      <div class="cs-deck">
+        <img class="cs-card p0" data-i="0" src="/assets/cert/sertifikat-na-umru-sky-ru.jpg" data-pk-src="/assets/cert/sertifikat-na-umru-sky-kk.jpg" alt="" width="1600" height="1133">
+        <img class="cs-card p1" data-i="1" src="/assets/cert/sertifikat-na-umru-gold-ru.jpg" data-pk-src="/assets/cert/sertifikat-na-umru-gold-kk.jpg" alt="" width="1130" height="1600">
+        <img class="cs-card p2" data-i="2" src="/assets/cert/sertifikat-na-umru-water-ru.jpg" data-pk-src="/assets/cert/sertifikat-na-umru-water-kk.jpg" alt="" width="1130" height="1600">
+        <img class="cs-card p3" data-i="3" src="/assets/cert/sertifikat-na-umru-vip.jpg" alt="" width="1600" height="1133">
+        <span class="cs-pen" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+        <button type="button" class="cs-nav prev" aria-label="Предыдущий дизайн">‹</button>
+        <button type="button" class="cs-nav next" aria-label="Следующий дизайн">›</button>
+      </div>
+      <div class="cs-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <a class="cs-cta" href="#builder"><b data-pk="Сертификатты онлайн жасаңыз">Создайте сертификат онлайн</b><small data-pk="4 дизайн · орысша және қазақша · PDF бір минутта">4 дизайна · русский и қазақша · PDF за минуту</small><i aria-hidden="true">→</i></a>
+    </div>
 """
 import hashlib
 # ?v=<хэш файла>: после правки CSS/JS браузер сразу берёт новый файл, а не старый из кэша
