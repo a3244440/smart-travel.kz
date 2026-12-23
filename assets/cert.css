@@ -119,6 +119,67 @@
 .cx.still .cx-hand.ph{visibility:hidden}
 .cx.still .cx-nib{display:none}
 
+/* ---------- дизайны-картинки (#cert2): фон A4 + текст поверх, в мм ---------- */
+.cb-fit.port{aspect-ratio:210/297;width:min(100%,calc((100vh - 140px) * 210 / 297));margin:0 auto}
+.cy{position:absolute;left:0;top:0;transform:scale(var(--k,.5));transform-origin:0 0;overflow:hidden;font-family:"Manrope",sans-serif;text-align:center;background:#FAF6EE}
+.cy[hidden]{display:none}
+.cy.land{width:297mm;height:210mm}.cy.port{width:210mm;height:297mm}
+.cy *{box-sizing:border-box;margin:0}
+.cy-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cy > div{position:absolute}
+.cy-name{white-space:nowrap;overflow:hidden}
+.cy-name.ph{opacity:.45}
+.cy.still .cy-name.ph{visibility:hidden}
+/* «Билет на Умру» */
+.d-gold{color:#fff}
+.d-gold .g-logo{right:14mm;top:11mm}.d-gold .g-logo img{height:17mm}
+.d-gold .g-orig{left:23mm;top:72.6mm;font:700 3.5mm/1 "Manrope";letter-spacing:.06em;color:#FFE6A8;text-align:left}
+.d-gold .g-give{left:20mm;right:20mm;top:199mm}
+.d-gold .g-give > div{position:static}
+.d-gold .g-k{font:700 2.9mm/1 "Manrope";letter-spacing:.34em;color:#E9C77A}
+.d-gold .cy-name{font:400 15mm/1.2 "Bad Script",cursive;margin-top:1.4mm;padding:0 2mm;text-shadow:0 .6mm 3mm rgba(0,0,0,.5)}
+.d-gold .g-fr{font:400 6.6mm/1.2 "Bad Script",cursive;color:#F2D594;min-height:7.9mm}
+.d-gold .g-w{font:500 3.2mm/1.55 "Manrope";color:#F1E7D2;margin:3.4mm auto 0;max-width:140mm}
+.d-gold .g-m{left:24mm;right:24mm;top:254mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;border-top:.3mm solid rgba(233,199,122,.5);padding-top:3.5mm}
+.d-gold .g-m b{display:block;font:700 2.2mm/1 "Manrope";letter-spacing:.24em;color:#E9C77A;margin-bottom:1.6mm}
+.d-gold .g-m span{font:600 3.3mm/1.3 "Manrope";overflow-wrap:anywhere}
+/* «Моя первая Умра» */
+.d-sky{color:#1C2F5E;font-family:"Nunito","Manrope",sans-serif}
+.d-sky .s-t{left:14mm;width:142mm;top:82mm}
+.d-sky .s-t > div{position:static}
+.d-sky .s-it{font:italic 600 5mm/1.35 "Nunito","Manrope",sans-serif}
+.d-sky .cy-name{font:900 14mm/1.15 "Nunito","Manrope",sans-serif;margin:2.5mm 0 1mm;padding:0 1mm;-webkit-text-stroke:.45mm #fff;paint-order:stroke fill}
+.d-sky .s-dv{display:flex;align-items:center;justify-content:center;gap:3mm;margin:3mm 0}
+.d-sky .s-dv i{display:block;width:36mm;height:.45mm;background:#C49A45}
+.d-sky .s-dv svg{width:5mm;height:5mm}
+.d-sky .s-dt{display:inline-flex;align-items:center;gap:2.4mm;font:800 5mm/1 "Nunito","Manrope",sans-serif;margin-top:3mm}
+.d-sky .s-dt svg{width:5.4mm;height:5.4mm}
+.d-sky .s-du{font:italic 600 4.1mm/1.5 "Nunito","Manrope",sans-serif;margin-top:5mm;color:#24386A}
+.d-sky .s-fr{font:italic 700 4.6mm/1.2 "Nunito","Manrope",sans-serif;color:#9A6A2E;margin-top:4mm}
+.d-sky .s-lg{left:14mm;bottom:9mm}.d-sky .s-lg img{height:13mm}
+.d-sky .s-fm{left:130mm;bottom:12mm;font:800 3mm/1 "Nunito","Manrope",sans-serif;letter-spacing:.2em;color:#fff;background:#1C2F5E;border-radius:10mm;padding:2.2mm 4.4mm}
+/* «Умра Мубарак» */
+.d-water{color:#24201C}
+.d-water .cy-name{left:12mm;right:12mm;top:86mm;padding:2mm 4mm;font:400 22mm/1.2 "Bad Script",cursive;transform:rotate(-4deg)}
+.d-water .w-w{left:28mm;right:28mm;top:199mm;font:500 3.25mm/1.75 "Manrope";letter-spacing:.05em;text-transform:uppercase;color:#3A342E}
+.d-water .w-fr{left:10mm;right:10mm;top:216mm;font:400 7mm/1.2 "Bad Script",cursive;color:#8A6A3E}
+.d-water .w-m{left:10mm;right:10mm;top:229mm;font:600 2.7mm/1.5 "Manrope";letter-spacing:.14em;color:#9C7E58}
+.d-water .w-m b{color:#3A342E;letter-spacing:.06em;font-size:3mm}
+.d-water .w-lg{left:0;right:0;top:243mm}.d-water .w-lg img{height:12mm}
+
+/* выбор дизайна и языка в форме */
+.cb-designs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-transform:none;letter-spacing:0}
+.cb-designs button{display:flex;flex-direction:column;gap:6px;padding:6px 6px 8px;border-radius:12px;cursor:pointer;border:1px solid var(--line,rgba(16,26,58,.14));
+  background:transparent;color:var(--ink-2);font:600 12px/1.2 var(--sans,"Manrope",sans-serif);text-align:center;transition:all .25s}
+.cb-designs button:hover{border-color:var(--brass);color:var(--ink)}
+.cb-designs button.on{border-color:var(--brass);color:var(--ink);box-shadow:0 0 0 3px var(--brass-soft)}
+.cb-designs .th{display:block;height:58px;border-radius:7px;background:center/cover no-repeat #eee;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.cb-designs .th-ticket{background:linear-gradient(90deg,#0E1636 0 62%,#FBF7EF 62%)}
+.cb-langs{display:inline-flex;gap:6px;text-transform:none;letter-spacing:0}
+.cb-langs button{font:600 14px/1 var(--sans,"Manrope",sans-serif);padding:10px 16px;border-radius:999px;border:1px solid var(--line,rgba(16,26,58,.14));background:transparent;color:var(--ink-2);cursor:pointer;transition:all .25s}
+.cb-langs button.on{background:var(--brass);border-color:var(--brass);color:#fff}
+.cb-grid>*,.cb-form>*{min-width:0}
+
 /* ---------- остальные блоки страницы ---------- */
 body[data-page="lp-umra-sertifikat"] .facts > div{transition:transform .4s var(--ease-out,ease),border-color .3s}
 body[data-page="lp-umra-sertifikat"] .facts > div:hover{transform:translateY(-4px)}
@@ -136,11 +197,16 @@ body[data-page="lp-umra-sertifikat"] .facts .rv:nth-child(6){--rv-d:240ms}
 
 @media (max-width:900px){
   .cb-grid{grid-template-columns:1fr}
+  .cb-stage.port{position:relative;top:auto}
   .cb-stage{top:72px;z-index:3}
   .cb-fit{box-shadow:0 16px 34px -18px rgba(14,22,54,.5)}
 }
 @media (max-width:520px){
   .cb-two{grid-template-columns:1fr}
+  .cb-designs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:98px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity}
+  .cb-designs button{scroll-snap-align:start}
+  .cb-designs .th{height:50px}
+  .cb-fit.port{width:min(88%,360px)}
   .cb-stage{top:64px}
 }
 @media (prefers-reduced-motion:reduce){

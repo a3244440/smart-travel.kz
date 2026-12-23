@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Bad+Script&family=Cormorant+Garamond:wght@500&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Bad+Script&family=Cormorant+Garamond:wght@500&family=Nunito:ital,wght@0,600;0,800;0,900;1,600;1,700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/v2.css"><link rel="stylesheet" href="assets/cert.css">
 <script src="assets/config.js"></script>
@@ -51,7 +51,7 @@
     <div class="cb-head" data-rv>
       <span class="kicker">Онлайн-конструктор</span>
       <h2 class="sec-title" id="cbTitle">Впишите имя — сертификат подпишется сам</h2>
-      <p>Заполните поля справа: имя появится на сертификате каллиграфией. Готовый сертификат можно скачать в PDF и распечатать на A4.</p>
+      <p>Выберите дизайн и язык — русский или казахский — и заполните поля: имя появится на сертификате. Готовый сертификат можно скачать в PDF и распечатать на A4.</p>
     </div>
     <div class="cb-grid">
       <div class="cb-stage" data-rv>
@@ -63,12 +63,12 @@
                 <div class="cx-photo"></div>
                 <div class="cx-strip"><span id="cStrip">VIP <b>·</b> BOARDING PASS <b>·</b> UMRAH</span></div>
                 <div class="cx-head">
-                  <div class="cx-kick">ВЫ ОТПРАВЛЯЕТЕСЬ НА · YOU ARE GOING FOR</div>
+                  <div class="cx-kick" data-kk="СІЗ ҚАСИЕТТІ САПАРҒА АТТАНАСЫЗ">ВЫ ОТПРАВЛЯЕТЕСЬ НА · YOU ARE GOING FOR</div>
                   <div class="cx-title">СЕРТИФИКАТ</div>
-                  <div class="cx-sub">на Умру <span class="cx-badge" id="cBadge">VIP</span></div>
+                  <div class="cx-sub"><span data-kk="Ұмра сапарына">на Умру</span> <span class="cx-badge" id="cBadge">VIP</span></div>
                 </div>
                 <div class="cx-give">
-                  <div class="cx-kick">ВРУЧАЕТСЯ</div>
+                  <div class="cx-kick" data-kk="ТАБЫСТАЛАДЫ">ВРУЧАЕТСЯ</div>
                   <div class="cx-line"><span class="cx-hand" id="cName"></span><i class="cx-nib" aria-hidden="true"></i></div>
                   <div class="cx-line sm"><span class="cx-hand" id="cFrom"></span><i class="cx-nib" aria-hidden="true"></i></div>
                   <div class="cx-ar" lang="ar" dir="rtl">لَبَّيْكَ اللَّهُمَّ عُمْرَةً</div>
@@ -77,27 +77,40 @@
               <div class="cx-right">
                 <i class="cx-notch t"></i><i class="cx-notch b"></i>
                 <div class="cx-logo"><img src="/assets/cert/logo.png" alt="smart-travel.kz"></div>
-                <div class="cx-lab">ПАССАЖИРЫ</div>
+                <div class="cx-lab" data-kk="ЖОЛАУШЫЛАР">ПАССАЖИРЫ</div>
                 <div class="cx-f pas" id="cPas"></div>
                 <div class="cx-row">
-                  <div><div class="cx-lab">НАПРАВЛЕНИЕ</div><div class="cx-f" id="cDir">Медина и Мекка</div></div>
-                  <div><div class="cx-lab">КЛАСС</div><div class="cx-f" id="cClass">VIP</div></div>
+                  <div><div class="cx-lab" data-kk="БАҒЫТЫ">НАПРАВЛЕНИЕ</div><div class="cx-f" id="cDir" data-kk="Мәдина мен Мекке">Медина и Мекка</div></div>
+                  <div><div class="cx-lab" data-kk="КЛАСЫ">КЛАСС</div><div class="cx-f" id="cClass">VIP</div></div>
                 </div>
                 <div class="cx-row">
-                  <div><div class="cx-lab">ФОРМАТ</div><div class="cx-f" id="cFmt">Umra Signature</div></div>
-                  <div><div class="cx-lab">ДАТА ВЫДАЧИ</div><div class="cx-f" id="cDate"></div></div>
+                  <div><div class="cx-lab" data-kk="ФОРМАТЫ">ФОРМАТ</div><div class="cx-f" id="cFmt">Umra Signature</div></div>
+                  <div><div class="cx-lab" data-kk="БЕРІЛГЕН КҮНІ">ДАТА ВЫДАЧИ</div><div class="cx-f" id="cDate"></div></div>
                 </div>
-                <div class="cx-wish"><div class="cx-lab">ПОЖЕЛАНИЕ</div><div class="cx-f" id="cWish"></div></div>
+                <div class="cx-wish"><div class="cx-lab" data-kk="ТІЛЕК">ПОЖЕЛАНИЕ</div><div class="cx-f" id="cWish"></div></div>
                 <div class="cx-bar"><svg id="cBar" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true"></svg>
-                  <div class="cx-go">СОБИРАЙТЕ ЧЕМОДАНЫ!</div>
+                  <div class="cx-go" data-kk="ЖОЛЫҢЫЗ БОЛСЫН!">СОБИРАЙТЕ ЧЕМОДАНЫ!</div>
                   <div class="cx-ct">SMART-TRAVEL.KZ · +7 771 666 6669</div></div>
               </div>
             </div>
           </div>
+          <div class="cy" id="cert2" role="img" aria-label="Предпросмотр сертификата на Умру" hidden></div>
         </div>
       </div>
 
       <form class="cb-form" id="cbForm" data-rv autocomplete="off" onsubmit="return false">
+        <div class="cb-field"><span>Дизайн</span>
+          <div class="cb-designs" role="radiogroup" aria-label="Дизайн сертификата">
+            <button type="button" role="radio" data-d="ticket" aria-checked="true" class="on"><i class="th th-ticket"></i>Посадочный талон</button>
+            <button type="button" role="radio" data-d="gold" aria-checked="false"><i class="th" style="background-image:url(/assets/cert/designs/gold-thumb.jpg)"></i>Билет на Умру</button>
+            <button type="button" role="radio" data-d="sky" aria-checked="false"><i class="th" style="background-image:url(/assets/cert/designs/sky-thumb.jpg)"></i>Моя первая Умра</button>
+            <button type="button" role="radio" data-d="water" aria-checked="false"><i class="th" style="background-image:url(/assets/cert/designs/water-thumb.jpg)"></i>Умра Мубарак</button>
+          </div></div>
+        <div class="cb-field"><span>Язык сертификата</span>
+          <div class="cb-langs" role="radiogroup" aria-label="Язык сертификата">
+            <button type="button" role="radio" data-l="ru" aria-checked="true" class="on">Русский</button>
+            <button type="button" role="radio" data-l="kk" aria-checked="false" lang="kk">Қазақша</button>
+          </div></div>
         <label class="cb-field"><span>Кому вручается</span>
           <input id="fName" maxlength="40" placeholder="Имя и фамилия" enterkeyhint="next"></label>
         <label class="cb-field"><span>От кого <em>необязательно</em></span>
