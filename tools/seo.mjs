@@ -73,7 +73,8 @@ const crumbs = (name, path) => ({ "@type": "BreadcrumbList", itemListElement: [
 
 const VERIFY = {
   "google-site-verification": "XUpLZg0OK41c_UaEtTo_zrDsedYm_F2fpjHMLRf3msU",
-  "msvalidate.01": "36BB16E19D0081905987D5816AE70E80"
+  "msvalidate.01": "36BB16E19D0081905987D5816AE70E80",
+  "p:domain_verify": "11b751e0c1997a2cd5124f7793e80e66"   // Pinterest
 };
 
 
