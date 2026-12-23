@@ -483,6 +483,9 @@ SHOW = """    <a class="cs-show" href="#builder" aria-label="Создать се
       <span class="cs-cta"><b data-pk="Сертификатты онлайн жасаңыз">Создайте сертификат онлайн</b><small data-pk="4 дизайн · орысша және қазақша · PDF бір минутта">4 дизайна · русский и қазақша · PDF за минуту</small><i aria-hidden="true">→</i></span>
     </a>
 """
+import hashlib
+# ?v=<хэш файла>: после правки CSS/JS браузер сразу берёт новый файл, а не старый из кэша
+V = lambda f: hashlib.md5(open(os.path.join(ROOT, f), "rb").read()).hexdigest()[:8]
 PARTIAL = lambda n: open(os.path.join(ROOT, "tools", "partials", n)).read()
 
 def page(p):
@@ -507,8 +510,8 @@ def page(p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700{'&family=Bad+Script&family=Cormorant+Garamond:wght@500&family=Nunito:ital,wght@0,600;0,800;0,900;1,600;1,700' if b else ''}&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/v2.css">{'<link rel="stylesheet" href="assets/cert.css">' if b else ''}
+<link rel="stylesheet" href="assets/style.css?v={V('assets/style.css')}">
+<link rel="stylesheet" href="assets/v2.css?v={V('assets/v2.css')}">{f'<link rel="stylesheet" href="assets/cert.css?v={V("assets/cert.css")}">' if b else ''}
 <script src="assets/config.js"></script>
 <script src="assets/i18n.js"></script>
 </head>
@@ -547,7 +550,7 @@ def page(p):
     <p class="city-links">{rel}<a href="/"{K('UMRA YOUTH — главная →')}>UMRA YOUTH — главная →</a></p>
   </section>
 </main>
-<script src="assets/layout.js"></script>{chr(10) + '<script src="assets/cert.js"></script>' if b else ''}
+<script src="assets/layout.js?v={V('assets/layout.js')}"></script>{chr(10) + f'<script src="assets/cert.js?v={V("assets/cert.js")}"></script>' if b else ''}
 </body>
 </html>
 '''
