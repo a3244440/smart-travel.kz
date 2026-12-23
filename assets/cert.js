@@ -4,6 +4,24 @@
   const cert = $("#cert");
   if(!cert) return;
   const fit = $("#cbFit"), stage = fit.parentElement;
+
+  /* ---------- язык страницы: ҚАЗ в шапке сайта → казахские тексты из data-pk ---------- */
+  const siteKk = () => !!(window.I18N && I18N.lang === "kk");
+  const pkEls = [...document.querySelectorAll("[data-pk]")], phEls = [...document.querySelectorAll("[data-pk-ph]")];
+  pkEls.forEach(el => el.dataset.pkRu = el.innerHTML);
+  phEls.forEach(el => el.dataset.pkRuPh = el.placeholder);
+  const ruTitle = document.title;
+  function pageLang(){
+    const kz = siteKk();
+    pkEls.forEach(el => el.innerHTML = kz ? el.dataset.pk : el.dataset.pkRu);
+    phEls.forEach(el => el.placeholder = kz ? el.dataset.pkPh : el.dataset.pkRuPh);
+    const tk = document.body.dataset.pkTitle;
+    if(tk) document.title = kz ? tk : ruTitle;
+  }
+  pageLang();
+  const UI = () => siteKk()
+    ? { pdf:"PDF жүктеу", busy:"PDF дайындалуда…", done:"Дайын ✓", fail:"Болмады — қайталап көріңіз", phone:"Телефон нөмірін жазыңыз — содан кейін сертификат жүктеледі." }
+    : { pdf:"Скачать PDF", busy:"Готовим PDF…", done:"Готово ✓", fail:"Не получилось — попробуйте ещё раз", phone:"Укажите номер телефона — после этого сертификат скачается." };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- масштаб A4 под ширину колонки ---------- */
@@ -170,7 +188,8 @@
   const kkEls = [...cert.querySelectorAll("[data-kk]")];
   kkEls.forEach(el => el.dataset.ru = el.textContent);
   const pick = (sel, attr, val) => document.querySelectorAll(sel).forEach(b => { const on = b.dataset[attr] === val; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
-  const remember = () => { try { localStorage.setItem("st_cert_design", design); localStorage.setItem("st_cert_lang", lang); } catch(e){} };
+  let langChosen = false;   // язык сертификата выбран вручную — тогда он не следует за языком сайта
+  const store = (k, v) => { try { localStorage.setItem(k, v); } catch(e){} };
   function setDesign(dsg, first){
     design = DESIGNS[dsg] ? dsg : "ticket";
     pick(".cb-designs button", "d", design);
@@ -179,9 +198,9 @@
     portrait = !!DESIGNS[design].port;
     fit.classList.toggle("port", portrait); stage.classList.toggle("port", portrait);
     scale(); render2();
-    if(!first){ updateWa(); remember(); if(!img) write(c.name, f.name.value.trim(), PH.name); }
+    if(!first){ updateWa(); store("st_cert_design", design); if(!img) write(c.name, f.name.value.trim(), PH.name); }
   }
-  function setLang(l, first){
+  function setLang(l, first, auto){
     const i = wishes().indexOf(f.wish.value.trim());
     lang = l === "kk" ? "kk" : "ru";
     pick(".cb-langs button", "l", lang);
@@ -189,7 +208,8 @@
     cert.lang = lang;
     PH.name = T[lang].ph;
     if(i >= 0){ f.wish.value = wishes()[i]; syncWish(); }   // готовое пожелание переводим, своё — не трогаем
-    if(!first){ write(c.name, f.name.value.trim(), PH.name); write(c.from, fromText(), ""); render2(); updateWa(); remember(); }
+    if(!first){ write(c.name, f.name.value.trim(), PH.name); write(c.from, fromText(), ""); render2(); updateWa(); }
+    if(!first && !auto){ langChosen = true; store("st_cert_lang", lang); }
   }
   document.querySelectorAll(".cb-designs button").forEach(b => b.addEventListener("click", () => setDesign(b.dataset.d)));
   document.querySelectorAll(".cb-langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
@@ -197,8 +217,15 @@
     let qs = {}; try { qs = Object.fromEntries(new URLSearchParams(location.search)); } catch(e){}
     let d0 = qs.design, l0 = qs.lang;
     try { d0 = d0 || localStorage.getItem("st_cert_design"); l0 = l0 || localStorage.getItem("st_cert_lang"); } catch(e){}
-    setLang(l0 || "ru", true); setDesign(d0 || "ticket", true);
+    langChosen = !!l0;
+    setLang(l0 || (siteKk() ? "kk" : "ru"), true); setDesign(d0 || "ticket", true);
   }
+  $("#cbPdf span").textContent = UI().pdf;
+  document.addEventListener("langchange", () => {
+    pageLang();
+    $("#cbPdf span").textContent = UI().pdf;
+    if(!langChosen) setLang(siteKk() ? "kk" : "ru", false, true);
+  });
 
   syncFmt(); syncDate(); syncWish(); updateWa(); syncPas();
   // первое появление: имя-образец пишется, когда сертификат попадает в кадр
@@ -234,12 +261,12 @@
     const d = digits(fPhone.value);
     if(d.length < 10 || d.length > 15){
       phoneBox.classList.remove("bad"); void phoneBox.offsetWidth; phoneBox.classList.add("bad");
-      phoneErr.textContent = "Укажите номер телефона — после этого сертификат скачается.";
+      phoneErr.textContent = UI().phone;
       fPhone.focus({ preventScroll:false });
       return;
     }
     try { localStorage.setItem("st_cert_phone", fPhone.value.trim()); } catch(e){}
-    btn.classList.add("busy"); label.textContent = "Готовим PDF…";
+    btn.classList.add("busy"); label.textContent = UI().busy;
     const lead = sendLead();
     try{
       libs = libs || Promise.all([load("/assets/vendor/html2canvas.min.js"), load("/assets/vendor/jspdf.umd.min.js")]);
@@ -263,12 +290,12 @@
       const slug = f.name.value.trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
       await lead;
       pdf.save(`sertifikat-umra${slug ? "-" + slug : ""}.pdf`);
-      label.textContent = "Готово ✓";
+      label.textContent = UI().done;
     }catch(e){
-      console.error(e); label.textContent = "Не получилось — попробуйте ещё раз";
+      console.error(e); label.textContent = UI().fail;
     }finally{
       btn.classList.remove("busy");
-      setTimeout(() => { label.textContent = "Скачать PDF"; }, 2600);
+      setTimeout(() => { label.textContent = UI().pdf; }, 2600);
     }
   });
 

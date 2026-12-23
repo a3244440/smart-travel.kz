@@ -181,6 +181,8 @@
 .cb-grid>*,.cb-form>*{min-width:0}
 
 /* ---------- остальные блоки страницы ---------- */
+/* на казахской версии страницы отдельный казахский абзац внизу не нужен — вся страница уже на казахском */
+html[lang="kk"] body[data-page="lp-umra-sertifikat"] .city-kk{display:none}
 body[data-page="lp-umra-sertifikat"] .facts > div{transition:transform .4s var(--ease-out,ease),border-color .3s}
 body[data-page="lp-umra-sertifikat"] .facts > div:hover{transform:translateY(-4px)}
 body[data-page="lp-umra-sertifikat"] .lp-steps li{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}

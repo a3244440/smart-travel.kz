@@ -2,7 +2,9 @@
 Каждая страница — одна группа близких запросов: свой заголовок, ответ в первом абзаце, разделы, вопросы-ответы, текст на казахском.
 Факты только те, что есть на сайте (форматы, вылеты, виза, гид, контакты). Цен в тенге здесь нет: их присылает менеджер.
 Запуск: python3 tools/landing_pages.py && node tools/seo.mjs"""
-import html, json, os
+import html, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kk_sertifikat
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WA = "https://wa.me/77716666669"
 PHONE = "+7 771 666 6669"
@@ -344,6 +346,7 @@ PAGES = [
     },
     {
         "slug": "umra-sertifikat", "kicker": "Умра в подарок", "builder": True,
+        "kk_full": kk_sertifikat.KK, "kk_title": kk_sertifikat.TITLE,
         "h1": "Сертификат на Умру: подарить поездку в Мекку",
         "title": "Сертификат на Умру 2026 — подарок родителям | Smart Travel",
         "description": "Подарите Умру родителям: сертификат на поездку в Мекку и Медину — виза, перелёт, отели у Харама, гид-устаз. Даты выбирает получатель. Цена в WhatsApp.",
@@ -457,15 +460,15 @@ PAGES = [
 ]
 BY = {p["slug"]: p for p in PAGES}
 
-def block(b):
+def block(b, K=lambda s: ""):
     kind, val = b
-    if kind == "p": return f"<p class=\"lp-p\">{val}</p>"
-    if kind == "list": return "<ul class=\"lp-list\">" + "".join(f"<li>{x}</li>" for x in val) + "</ul>"
-    if kind == "cards": return "<div class=\"values lp-cards\">" + "".join(f"<div class=\"card\"><h3>{e(t)}</h3><p>{d}</p></div>" for t, d in val) + "</div>"
+    if kind == "p": return f"<p class=\"lp-p\"{K(val)}>{val}</p>"
+    if kind == "list": return "<ul class=\"lp-list\">" + "".join(f"<li{K(x)}>{x}</li>" for x in val) + "</ul>"
+    if kind == "cards": return "<div class=\"values lp-cards\">" + "".join(f"<div class=\"card\"><h3{K(t)}>{e(t)}</h3><p{K(d)}>{d}</p></div>" for t, d in val) + "</div>"
     if kind == "figs": return "<div class=\"lp-figs" + (" port" if all(h > w for *_, w, h in val) else "") + "\">" + "".join(
-        f"<figure data-rv><img src=\"{src}\" alt=\"{e(alt)}\" width=\"{w}\" height=\"{h}\" loading=\"lazy\" decoding=\"async\"><figcaption>{e(cap)}</figcaption></figure>"
+        f"<figure data-rv><img src=\"{src}\" alt=\"{e(alt)}\" width=\"{w}\" height=\"{h}\" loading=\"lazy\" decoding=\"async\"><figcaption{K(cap)}>{e(cap)}</figcaption></figure>"
         for src, alt, cap, w, h in val) + "</div>"
-    if kind == "steps": return "<ol class=\"lp-steps\">" + "".join(f"<li><b>{e(t)}</b><span>{d}</span></li>" for t, d in val) + "</ol>"
+    if kind == "steps": return "<ol class=\"lp-steps\">" + "".join(f"<li><b{K(t)}>{e(t)}</b><span{K(d)}>{d}</span></li>" for t, d in val) + "</ol>"
     raise ValueError(kind)
 
 MOON = '<svg class="cs-moon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M18.82 9.06A12 12 0 1 0 31.47 24.52A10 10 0 0 1 18.82 9.06Z"/></svg>'
@@ -473,14 +476,16 @@ PARTIAL = lambda n: open(os.path.join(ROOT, "tools", "partials", n)).read()
 
 def page(p):
     b = p.get("builder")  # страница сертификата: живой конструктор, аят дня, анимации
+    TR = p.get("kk_full") or {}   # казахская версия страницы: data-pk, переключает cert.js
+    K = lambda s: f' data-pk="{e(TR[s])}"' if s in TR else ""
     anim = b or p.get("anim")
     sid = lambda h: f' id="{p["ids"][h]}"' if h in p.get("ids", {}) else ""
     rv = ' data-rv' if anim else ''
-    facts = "".join(f"<div{rv}><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in p["facts"])
-    secs = "".join(f"\n  <section class=\"wrap lp-sec\"{sid(h)}>\n    <h2 class=\"sec-title\">{e(h)}</h2>\n    {''.join(block(b) for b in blocks)}\n  </section>" for h, blocks in p["sections"])
+    facts = "".join(f"<div{rv}><dt{K(a)}>{e(a)}</dt><dd{K(b)}>{e(b)}</dd></div>" for a, b in p["facts"])
+    secs = "".join(f"\n  <section class=\"wrap lp-sec\"{sid(h)}>\n    <h2 class=\"sec-title\"{K(h)}>{e(h)}</h2>\n    {''.join(block(b, K) for b in blocks)}\n  </section>" for h, blocks in p["sections"])
     if anim: secs = secs.replace("<li><b>", "<li data-rv><b>")
-    faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in p["faq"])
-    rel = "".join(f"<a href=\"/{s}\">{e(BY[s]['h1'].split(':')[0])} →</a>" for s in p["related"])
+    faqs = "".join(f"<details><summary{K(q)}>{e(q)}</summary><p{K(a)}>{e(a)}</p></details>" for q, a in p["faq"])
+    rel = "".join((f"<a href=\"/{s}\"><span{K(n)}>{e(n)}</span> →</a>" if K(n) else f"<a href=\"/{s}\">{e(n)} →</a>") for s in p["related"] for n in [BY[s]['h1'].split(':')[0]])
     return f'''<!doctype html>
 <html lang="ru">
 <head>
@@ -496,16 +501,16 @@ def page(p):
 <script src="assets/config.js"></script>
 <script src="assets/i18n.js"></script>
 </head>
-<body data-page="lp-{p['slug']}">
+<body data-page="lp-{p['slug']}"{f' data-pk-title="{e(p["kk_title"])}"' if p.get("kk_title") else ''}>
 <main>
-  <nav class="wrap lp-crumbs" aria-label="Навигация"><a href="/">Главная</a> <span aria-hidden="true">/</span> <span>{e(p['h1'].split(':')[0])}</span></nav>
+  <nav class="wrap lp-crumbs" aria-label="Навигация"><a href="/"{K('Главная')}>Главная</a> <span aria-hidden="true">/</span> <span{K(p['h1'].split(':')[0])}>{e(p['h1'].split(':')[0])}</span></nav>
   <section class="wrap city-hero{' cs-hero' if b else ''}">{MOON if b else ''}
-    <span class="kicker">{e(p['kicker'])}</span>
-    <h1>{e(p['h1'])}</h1>
-    <p class="lead city-answer">{p['lead']}</p>
+    <span class="kicker"{K(p['kicker'])}>{e(p['kicker'])}</span>
+    <h1{K(p['h1'])}>{e(p['h1'])}</h1>
+    <p class="lead city-answer"{K(p['lead'])}>{p['lead']}</p>
     <div class="row" style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn" href="{WA}?text={e('Ассаляму алейкум! Пишу с сайта: ' + p['h1'])}" target="_blank" rel="noopener">Узнать цену и даты в WhatsApp</a>
-      {'<a class="btn ghost" href="#builder">Создать сертификат онлайн ↓</a>' if b else (f'<a class="btn ghost" href="{p["cta2"][0]}">{e(p["cta2"][1])}</a>' if p.get("cta2") else '<a class="btn ghost" href="/visa">Оформить визу онлайн</a>')}
+      <a class="btn" href="{WA}?text={e('Ассаляму алейкум! Пишу с сайта: ' + p['h1'])}" target="_blank" rel="noopener"{K('Узнать цену и даты в WhatsApp')}>Узнать цену и даты в WhatsApp</a>
+      {f'<a class="btn ghost" href="#builder"{K("Создать сертификат онлайн ↓")}>Создать сертификат онлайн ↓</a>' if b else (f'<a class="btn ghost" href="{p["cta2"][0]}">{e(p["cta2"][1])}</a>' if p.get("cta2") else '<a class="btn ghost" href="/visa">Оформить визу онлайн</a>')}
     </div>
   </section>
 {PARTIAL("cert-builder.html") if b else ''}{f'  <figure class="wrap lp-photo" data-rv><img src="{p["img"][0]}" alt="{e(p["img"][1])}" loading="eager" decoding="async"></figure>{chr(10)}' if p.get("img") else ''}
@@ -515,8 +520,8 @@ def page(p):
 
 {PARTIAL("ayah.html") + chr(10) if b else ''}  <section class="wrap faq">
     <div class="faq-head">
-      <div><h2>Вопросы и ответы</h2><p>Не нашли ответ — напишите нам, ответим лично.</p>
-        <a class="btn ghost" href="{WA}" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+      <div><h2{K('Вопросы и ответы')}>Вопросы и ответы</h2><p{K('Не нашли ответ — напишите нам, ответим лично.')}>Не нашли ответ — напишите нам, ответим лично.</p>
+        <a class="btn ghost" href="{WA}" target="_blank" rel="noopener"{K('Написать в WhatsApp')}>Написать в WhatsApp</a></div>
       <div class="faq-list">{faqs}</div>
     </div>
   </section>
@@ -527,8 +532,8 @@ def page(p):
   </section>
 
   <section class="wrap lp-related">
-    <h2 class="sec-title">Ещё по теме</h2>
-    <p class="city-links">{rel}<a href="/">UMRA YOUTH — главная →</a></p>
+    <h2 class="sec-title"{K('Ещё по теме')}>Ещё по теме</h2>
+    <p class="city-links">{rel}<a href="/"{K('UMRA YOUTH — главная →')}>UMRA YOUTH — главная →</a></p>
   </section>
 </main>
 <script src="assets/layout.js"></script>{chr(10) + '<script src="assets/cert.js"></script>' if b else ''}

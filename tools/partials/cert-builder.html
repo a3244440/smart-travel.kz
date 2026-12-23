@@ -1,8 +1,8 @@
   <section class="wrap cb" id="builder" aria-labelledby="cbTitle">
     <div class="cb-head" data-rv>
-      <span class="kicker">Онлайн-конструктор</span>
-      <h2 class="sec-title" id="cbTitle">Впишите имя — сертификат подпишется сам</h2>
-      <p>Выберите дизайн и язык — русский или казахский — и заполните поля: имя появится на сертификате. Готовый сертификат можно скачать в PDF и распечатать на A4.</p>
+      <span class="kicker" data-pk="Онлайн-конструктор">Онлайн-конструктор</span>
+      <h2 class="sec-title" id="cbTitle" data-pk="Атын жазыңыз — сертификатқа өзі жазылады">Впишите имя — сертификат подпишется сам</h2>
+      <p data-pk="Дизайн мен тілді — орысша немесе қазақша — таңдап, өрістерді толтырыңыз: аты сертификатта бірден пайда болады. Дайын сертификатты PDF-ке жүктеп, A4 форматында басып шығаруға болады.">Выберите дизайн и язык — русский или казахский — и заполните поля: имя появится на сертификате. Готовый сертификат можно скачать в PDF и распечатать на A4.</p>
     </div>
     <div class="cb-grid">
       <div class="cb-stage" data-rv>
@@ -50,48 +50,48 @@
       </div>
 
       <form class="cb-form" id="cbForm" data-rv autocomplete="off" onsubmit="return false">
-        <div class="cb-field"><span>Дизайн</span>
+        <div class="cb-field"><span data-pk="Дизайн">Дизайн</span>
           <div class="cb-designs" role="radiogroup" aria-label="Дизайн сертификата">
-            <button type="button" role="radio" data-d="ticket" aria-checked="true" class="on"><i class="th th-ticket"></i>Посадочный талон</button>
-            <button type="button" role="radio" data-d="gold" aria-checked="false"><i class="th" style="background-image:url(/assets/cert/designs/gold-thumb.jpg)"></i>Билет на Умру</button>
-            <button type="button" role="radio" data-d="sky" aria-checked="false"><i class="th" style="background-image:url(/assets/cert/designs/sky-thumb.jpg)"></i>Моя первая Умра</button>
-            <button type="button" role="radio" data-d="water" aria-checked="false"><i class="th" style="background-image:url(/assets/cert/designs/water-thumb.jpg)"></i>Умра Мубарак</button>
+            <button type="button" role="radio" data-d="ticket" aria-checked="true" class="on"><i class="th th-ticket"></i><span data-pk="Отырғызу талоны">Посадочный талон</span></button>
+            <button type="button" role="radio" data-d="gold" aria-checked="false"><i class="th" style="background-image:url(/assets/cert/designs/gold-thumb.jpg)"></i><span data-pk="Ұмраға билет">Билет на Умру</span></button>
+            <button type="button" role="radio" data-d="sky" aria-checked="false"><i class="th" style="background-image:url(/assets/cert/designs/sky-thumb.jpg)"></i><span data-pk="Менің алғашқы ұмрам">Моя первая Умра</span></button>
+            <button type="button" role="radio" data-d="water" aria-checked="false"><i class="th" style="background-image:url(/assets/cert/designs/water-thumb.jpg)"></i><span data-pk="Ұмраңыз мүбәрак болсын">Умра Мубарак</span></button>
           </div></div>
-        <div class="cb-field"><span>Язык сертификата</span>
+        <div class="cb-field"><span data-pk="Сертификат тілі">Язык сертификата</span>
           <div class="cb-langs" role="radiogroup" aria-label="Язык сертификата">
-            <button type="button" role="radio" data-l="ru" aria-checked="true" class="on">Русский</button>
+            <button type="button" role="radio" data-l="ru" aria-checked="true" class="on" data-pk="Орысша">Русский</button>
             <button type="button" role="radio" data-l="kk" aria-checked="false" lang="kk">Қазақша</button>
           </div></div>
-        <label class="cb-field"><span>Кому вручается</span>
-          <input id="fName" maxlength="40" placeholder="Имя и фамилия" enterkeyhint="next"></label>
-        <label class="cb-field"><span>От кого <em>необязательно</em></span>
-          <input id="fFrom" maxlength="40" placeholder="Например: от детей и внуков" enterkeyhint="next"></label>
-        <label class="cb-field"><span>Пассажиры</span>
-          <input id="fPas" maxlength="70" placeholder="Кто поедет — например, Айгуль и Нурлан" enterkeyhint="next"></label>
+        <label class="cb-field"><span data-pk="Кімге табысталады">Кому вручается</span>
+          <input id="fName" maxlength="40" placeholder="Имя и фамилия" data-pk-ph="Аты-жөні" enterkeyhint="next"></label>
+        <label class="cb-field"><span data-pk="Кімнен &lt;em&gt;міндетті емес&lt;/em&gt;">От кого <em>необязательно</em></span>
+          <input id="fFrom" maxlength="40" placeholder="Например: от детей и внуков" data-pk-ph="Мысалы: балаларыңыз бен немерелеріңізден" enterkeyhint="next"></label>
+        <label class="cb-field"><span data-pk="Жолаушылар">Пассажиры</span>
+          <input id="fPas" maxlength="70" placeholder="Кто поедет — например, Айгуль и Нурлан" data-pk-ph="Кім барады — мысалы, Айгүл мен Нұрлан" enterkeyhint="next"></label>
         <div class="cb-two">
-          <label class="cb-field"><span>Формат</span>
+          <label class="cb-field"><span data-pk="Формат">Формат</span>
             <select id="fFmt">
               <option value="sig">Umra Signature · VIP</option>
               <option value="fam">Umra Family</option>
               <option value="youth">Umra Youth</option>
             </select></label>
-          <label class="cb-field"><span>Дата выдачи</span><input id="fDate" type="date"></label>
+          <label class="cb-field"><span data-pk="Берілген күні">Дата выдачи</span><input id="fDate" type="date"></label>
         </div>
-        <div class="cb-field"><span>Пожелание</span>
+        <div class="cb-field"><span data-pk="Тілек">Пожелание</span>
           <div class="cb-chips" role="group" aria-label="Готовые пожелания">
-            <button type="button" data-w="0" class="on">Благословение</button>
-            <button type="button" data-w="1">Родителям</button>
-            <button type="button" data-w="2">Близким</button>
+            <button type="button" data-w="0" class="on" data-pk="Бата">Благословение</button>
+            <button type="button" data-w="1" data-pk="Ата-анаға">Родителям</button>
+            <button type="button" data-w="2" data-pk="Жақындарға">Близким</button>
           </div>
           <textarea id="fWish" rows="3" maxlength="170" aria-label="Текст пожелания"></textarea></div>
-        <label class="cb-field cb-phone"><span>Ваш телефон <em>WhatsApp — нужен для скачивания</em></span>
+        <label class="cb-field cb-phone"><span data-pk="Телефоныңыз &lt;em&gt;WhatsApp — жүктеу үшін керек&lt;/em&gt;">Ваш телефон <em>WhatsApp — нужен для скачивания</em></span>
           <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 7__ ___ __ __" required aria-describedby="fPhoneErr"></label>
         <p class="cb-err" id="fPhoneErr" role="alert" aria-live="polite"></p>
         <div class="cb-actions">
           <button type="button" class="btn" id="cbPdf"><span>Скачать PDF</span></button>
-          <a class="btn ghost" id="cbWa" href="https://wa.me/77716666669" target="_blank" rel="noopener">Оформить поездку в WhatsApp</a>
+          <a class="btn ghost" id="cbWa" href="https://wa.me/77716666669" target="_blank" rel="noopener" data-pk="Сапарды WhatsApp арқылы рәсімдеу">Оформить поездку в WhatsApp</a>
         </div>
-        <p class="cb-note">Сертификат собирается прямо в браузере. Номер и имена получит только наш менеджер — он подскажет стоимость поездки и оформит её: <a href="https://wa.me/77716666669" target="_blank" rel="noopener">+7 771 666 6669</a>.</p>
+        <p class="cb-note" data-pk="Сертификат тікелей браузерде жасалады. Нөмір мен есімдерді тек біздің менеджер алады — ол сапар құнын айтып, рәсімдеп береді: &lt;a href=&quot;https://wa.me/77716666669&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;+7 771 666 6669&lt;/a&gt;.">Сертификат собирается прямо в браузере. Номер и имена получит только наш менеджер — он подскажет стоимость поездки и оформит её: <a href="https://wa.me/77716666669" target="_blank" rel="noopener">+7 771 666 6669</a>.</p>
       </form>
     </div>
   </section>
